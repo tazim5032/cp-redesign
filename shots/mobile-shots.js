@@ -15,6 +15,11 @@ const SHOTS = [ // [name, hash, width, height, after-script]
   ['m-builds', '#/projects/Showroom_Configurator/builds', 390, 844],
   ['m-overview', '#/projects/Showroom_Configurator/overview', 390, 844],
   ['m-legacy', '#/legacy', 390, 844],
+  ['m-legacy-convert', '#/legacy', 390, 844, `document.querySelector('[data-act=convert]').click()`],
+  ['m-legacy-filter', '#/legacy', 390, 844, `document.querySelector('[data-act=lfilter][data-a=nm]').click()`],
+  ['m-legacy-done', '#/legacy?allmoved=1', 390, 844],
+  ['m-legacy-light', '#/legacy?theme=light', 390, 844],
+  ['t-legacy', '#/legacy', 768, 1024],
   ['m-usage', '#/usage', 390, 844],
   ['m-analytics', '#/analytics', 390, 844],
   ['m-team', '#/team', 390, 844],
@@ -35,7 +40,7 @@ const ROUTES = ['projects', 'projects?account=team', 'projects?empty=1', 'projec
   'projects/Showroom_Configurator/viewer?sec=Developer', 'projects/Showroom_Configurator/viewer?dirty=1',
   'projects/Showroom_Configurator/sharing', 'projects/Showroom_Configurator/settings',
   'legacy', 'multiplayer', 'showcase', 'machines', 'computers', 'usage', 'plans', 'analytics', 'team', 'team?account=team', 'developer',
-  'projects?open=newproj', 'projects?open=newproj2', 'projects?open=cmd', 'legacy?open=convert', 'projects?account=team&open=acct', 'projects/Factory_Twin/settings?open=delete'];
+  'projects?open=newproj', 'projects?open=newproj2', 'projects?open=cmd', 'legacy?open=convert','legacy?allmoved=1','legacy?theme=light', 'projects?account=team&open=acct', 'projects/Factory_Twin/settings?open=delete'];
 
 (async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cdp-'));

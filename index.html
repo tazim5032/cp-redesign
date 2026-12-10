@@ -349,8 +349,147 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:var(--fs-
 .domchip button:hover{color:var(--text)}
 .danger{border-color:color-mix(in srgb,var(--red) 40%,var(--border))}
 .danger .share-row{border-color:color-mix(in srgb,var(--red) 25%,var(--border))}
-.legacy-app{margin-bottom:16px}
-.legacy-app .ch .meta{color:var(--muted);font-size:var(--fs-sm)}
+/* ===== legacy / streaming apps ===== */
+.lg-sum{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,.9fr);gap:0;margin-bottom:20px;overflow:clip}
+.lg-sum>div{padding:24px 28px;min-width:0}
+.lg-sum>div+div{border-left:1px solid var(--border)}
+.lg-big{font-size:32px;line-height:40px;font-weight:600;letter-spacing:-.02em}
+.lg-big small{font-size:var(--fs-lg);font-weight:500;color:var(--muted);letter-spacing:0;margin-left:2px}
+.lg-seg{display:flex;gap:4px;margin:14px 0 10px}
+.lg-seg i{flex:1;height:8px;border-radius:99px;background:var(--surface-3)}
+.lg-seg i.on{background:var(--green)}
+.lg-leg{display:flex;gap:16px;font-size:var(--fs-xs);color:var(--muted);flex-wrap:wrap}
+.lg-leg span{display:inline-flex;align-items:center;gap:6px}
+.lg-leg span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--surface-3);border:1px solid var(--border-2)}
+.lg-leg span.g::before{background:var(--green);border-color:var(--green)}
+.lg-mid{display:flex;align-items:center}
+.dg{display:flex;align-items:center;gap:14px}
+.dg-side{display:flex;flex-direction:column;gap:8px}
+.dg-row{display:flex;gap:6px}
+.dg-b{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 9px;border-radius:var(--r-sm);border:1px dashed var(--border-2);background:var(--surface-2);color:var(--muted);font-size:var(--fs-xs);font-weight:500;white-space:nowrap}
+.dg-b svg{width:13px;height:13px}
+.dg-b.new{flex:1;justify-content:center;border-style:solid;border-color:var(--accent);background:var(--accent-bg);color:var(--accent-text);font-weight:600}
+.dg-cap{font-size:11px;color:var(--faint);line-height:14px;white-space:nowrap}
+.dg>svg.i{color:var(--faint);width:18px;height:18px;margin-top:-22px}
+.lg-chk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.lg-chk li{display:flex;align-items:center;gap:10px;font-size:var(--fs-md);color:var(--text)}
+.lg-chk li svg{width:18px;height:18px;padding:3px;border-radius:50%;background:var(--green-bg);color:var(--green);stroke-width:2.2}
+.lg-sum.done{grid-template-columns:minmax(0,1fr) auto;background:var(--green-bg);border-color:color-mix(in srgb,var(--green) 40%,var(--border))}
+.lg-sum.done>div+div{border:0}
+.lg-done{display:flex;align-items:center;gap:16px}
+.lg-done .ok{width:44px;height:44px;border-radius:50%;background:var(--green);color:var(--surface);display:grid;place-items:center;flex:none}
+.lg-done .ok svg{width:24px;height:24px;stroke-width:2.4}
+.lg-done>div:last-child{flex:1}.lg-done h2{font-size:var(--fs-xl);line-height:28px}
+.lg-done p{color:var(--muted);margin-top:2px}
+.lg-tb{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.lg-chips{display:flex;gap:8px;flex-wrap:wrap}
+.lg-chips .chip{height:32px;padding:0 14px;font-size:var(--fs-sm);display:inline-flex;align-items:center;gap:8px}
+.lg-chips .chip b{font-weight:600;font-variant-numeric:tabular-nums}
+.lg-chips .chip:not(.on) b{color:var(--faint)}
+.lg-tb .field{margin-left:auto}
+.lg-tb .inp.tb-s{width:280px}
+.lg-app{margin-bottom:16px;overflow:clip}
+.lg-ah{display:flex;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid var(--border)}
+.lg-th{width:56px;height:40px;border-radius:var(--r-sm);overflow:hidden;border:1px solid var(--border);flex:none;background:var(--sc-sky-1)}
+.lg-th svg{width:100%;height:100%;display:block}
+.lg-ai{flex:1;min-width:0}
+.lg-ai h3{font-size:var(--fs-lg);line-height:22px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lg-ai .meta{color:var(--muted);font-size:var(--fs-sm);margin-top:1px}
+.lg-prog{color:var(--faint);font-size:var(--fs-xs);white-space:nowrap}
+.pill.lgp{height:24px;padding:0 10px;font-size:var(--fs-xs);font-weight:600;gap:5px}
+.pill.lgp svg{width:13px;height:13px;stroke-width:2.2}
+.pill.lgp.live,.pill.lgp.paused{font-weight:600}
+.lk,.lkh{display:grid;grid-template-columns:minmax(0,1.5fr) 100px 120px minmax(0,1.2fr) 118px 176px;column-gap:16px;align-items:center;padding:0 20px}
+.lk-meta{display:contents}
+.lkh{position:sticky;top:0;z-index:2;height:34px;background:var(--surface-2);border-bottom:1px solid var(--border);font-size:var(--fs-xs);font-weight:500;color:var(--faint)}
+.lkh span{display:inline-flex;align-items:center;gap:5px}
+.lkh svg{width:13px;height:13px;cursor:help}
+.lk{min-height:60px;padding-top:10px;padding-bottom:10px;border-bottom:1px solid var(--border);position:relative;font-size:var(--fs-sm);color:var(--muted);transition:background .12s}
+.lk:last-child{border-bottom:0}
+.lk:hover{background:var(--hover)}
+.lk.mv{box-shadow:inset 3px 0 0 var(--green);background:color-mix(in srgb,var(--green) 4%,transparent)}
+.lk.mv:hover{background:color-mix(in srgb,var(--green) 8%,transparent)}
+.lk.flash{animation:lkf 1.6s ease-out}
+@keyframes lkf{from{background:color-mix(in srgb,var(--green) 22%,transparent)}}
+.c-link{display:flex;align-items:center;gap:4px;min-width:0}
+.c-link .mono{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text);min-width:0}
+.c-link .ib{width:28px;height:28px}
+.c-link .ib svg{width:14px;height:14px}
+.c-set{color:var(--text);font-weight:500;font-size:var(--fs-md)}
+.c-ver{display:flex;align-items:center;gap:6px;color:var(--text);font-weight:600;font-size:var(--fs-md);white-space:nowrap}
+.mini{font-size:11px;font-weight:500;line-height:16px;padding:0 6px;border-radius:99px;border:1px solid var(--border-2);color:var(--muted)}
+.mini.lat{background:var(--accent-bg);border-color:transparent;color:var(--accent-text)}
+.c-note{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+.c-note.none{color:var(--faint);font-style:italic}
+.c-act{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+.c-act .btn{width:100%}
+.c-act .open{font-weight:600;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.c-act .hlp{font-size:var(--fs-xs);color:var(--faint)}
+.lk [data-lb]::before{display:none}
+.lg-empty{padding:40px 24px;text-align:center;border:1px dashed var(--border-2);border-radius:var(--r-card);background:var(--surface)}
+.lg-empty b{display:block;font-size:var(--fs-lg);margin-bottom:4px}
+.lg-empty p{color:var(--muted);margin-bottom:16px}
+/* move modal */
+.mvx{display:flex;align-items:stretch;gap:12px}
+.mvx>div{flex:1;min-width:0;padding:10px 14px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface-2)}
+.mvx>div.to{border-color:var(--accent);background:var(--accent-bg)}
+.mvx small{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.mvx .to small{color:var(--accent-text)}
+.mvx b{display:block;font-size:var(--fs-md);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mvx span.s{color:var(--muted);font-size:var(--fs-xs);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mvx>svg.i{align-self:center;color:var(--faint);width:20px;height:20px}
+.cpbox{border:1px solid var(--border);border-radius:var(--r-md);padding:12px 14px;background:var(--surface-2)}
+.cpbox h4{font-size:var(--fs-sm);font-weight:600;margin-bottom:10px}
+.cpbox .lg-chk{gap:8px 20px;flex-direction:row;flex-wrap:wrap}.cpbox .lg-chk li{font-size:var(--fs-sm)}.cpbox{padding:10px 14px}.cpbox h4{margin-bottom:8px}
+.hs{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none}
+.hs li{display:flex;gap:14px;align-items:flex-start}
+.hs .ico{width:36px;height:36px;border-radius:10px;background:var(--accent-bg);color:var(--accent-text);display:grid;place-items:center;flex:none}
+.hs .ico svg{width:18px;height:18px}
+.hs b{display:block}.hs span{color:var(--muted);font-size:var(--fs-sm)}
+.hw-dg{display:flex;justify-content:center;padding:16px;border:1px solid var(--border);border-radius:var(--r-card);background:var(--surface-2);overflow:auto}
+@media (max-width:1100px){
+  .lg-sum{grid-template-columns:1fr}
+  .lg-sum>div+div{border-left:0;border-top:1px solid var(--border)}
+  .lg-sum .lg-chk{flex-direction:row;flex-wrap:wrap;gap:10px 24px}
+  .lg-sum.done{grid-template-columns:1fr}
+}
+@media (max-width:1023px){
+  .lkh{display:none}
+  .lk{grid-template-columns:minmax(0,1fr) auto;row-gap:12px;padding:16px 20px}
+  .lk-meta{display:flex;gap:32px;grid-column:1/-1;grid-row:2}
+  .c-link{grid-column:1;grid-row:1}
+  .c-st{grid-column:2;grid-row:1;justify-self:end}
+  .c-note{grid-column:1/-1;grid-row:3;white-space:normal}
+  .c-act{grid-column:1/-1;grid-row:4;flex-direction:row;align-items:center;gap:12px;flex-wrap:wrap}
+  .c-act .btn{width:auto}
+  .lk [data-lb]::before{display:block;flex:0 0 100%;content:attr(data-lb);font-size:11px;font-weight:500;color:var(--faint);margin-bottom:1px;line-height:14px}
+  .c-ver{flex-wrap:wrap;row-gap:1px}
+  .lk-meta>div{min-width:0}
+  .c-note .nl{display:inline}
+}
+@media (max-width:767px){
+  .lg-sum>div{padding:20px 18px}
+  .lg-big{font-size:28px;line-height:36px}
+  .lg-tb .field,.lg-tb .inp.tb-s{width:100%;margin-left:0}
+  .lg-tb .field{flex:1 1 100%;order:-1}
+  .lg-chips{width:100%}.lg-chips .chip{height:40px;flex:1;justify-content:center;padding:0 10px}
+  .lg-ah{padding:14px 16px;gap:12px}
+  .lg-prog{display:none}
+  .lk{padding:16px}
+  .lk-meta{gap:28px}
+  .c-link .mono{white-space:normal;overflow-wrap:normal;word-break:normal}
+  .c-act{flex-direction:column;align-items:stretch;gap:6px}
+  .c-act .btn,.c-act .open{width:100%;height:40px;justify-content:center}
+  .c-act .open{border:1px solid var(--border-2);border-radius:var(--r-md);background:var(--surface)}
+  .c-act .hlp{text-align:center}
+  .c-link .ib{width:40px;height:40px;margin:-6px 0}
+  .lg-done{align-items:flex-start}
+  .lg-sum.done .btn{width:100%}
+  .mvx{flex-direction:column}.mvx>svg.i{transform:rotate(90deg)}
+  .ph .acts .btn{flex:1 1 100%}
+}
+@media (max-width:479px){.lg-mid{display:none}}
+
 .planrow{display:flex;gap:32px;align-items:center;flex-wrap:wrap}
 .planrow .stats{display:flex;gap:40px;flex:1;flex-wrap:wrap}
 .planrow .stats>div>div{color:var(--muted);font-size:var(--fs-sm)}
@@ -545,8 +684,6 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:var(--fs-
   .planrow .btn{width:100%}
   .sbrow{flex-wrap:wrap;gap:6px 12px;padding:12px 16px}
   .sbrow .n{width:auto;flex:1}.sbrow .vc{width:auto}.sbrow .bar{flex:1 1 100%;order:5}.sbrow .s{width:auto}
-  .legacy-app .ch .sp{display:none}
-  .legacy-app .ch>.btn,.legacy-app .ch>a:last-child{flex:1 1 100%}
   .slot{flex-wrap:wrap;gap:12px;padding:14px 16px}
   .slot .si{flex:1 1 calc(100% - 72px)}
   .slot .sb{flex:1 1 100%}.slot .sb .btn{flex:1}
@@ -711,8 +848,8 @@ const DB={
   ],
   builds:['showroom-configurator','factory-twin','first','museum-tour','notetest'],
   apps:[
-   {name:'first',updated:'Nov 30, 2026',conv:'Project_first',links:[{cfg:'default',ver:'v3',desc:'Test note 2',url:'play.eagle3d.example/a/first'},{cfg:'kiosk',ver:'v2',desc:'Test note 2',url:'play.eagle3d.example/a/first-kiosk'}]},
-   {name:'notetest',updated:'Dec 1, 2026',conv:null,links:[{cfg:'default',ver:'v3',desc:'Test note 2',url:'play.eagle3d.example/a/notetest'}]}
+   {name:'first',updated:'Dec 1, 2026',size:'0.21 GB',vers:[{v:3,note:'',up:'Nov 30, 2026',size:'70 MB'},{v:2,note:'Test note 2',up:'Nov 20, 2026',size:'70 MB'},{v:1,note:'Test note 1',up:'Nov 10, 2026',size:'70 MB'}],links:[{cfg:'default',ver:3,pin:false,conv:'Project_first',url:'play.eagle3d.example/a/first'},{cfg:'kiosk',ver:2,pin:true,conv:null,url:'play.eagle3d.example/a/first-kiosk'}]},
+   {name:'notetest',updated:'Dec 1, 2026',size:'0.06 GB',vers:[{v:1,note:'Long note test: new lighting in the lobby, fixed the menu on phones and tuned the loading screen for slow connections.',up:'Dec 1, 2026',size:'60 MB'}],links:[{cfg:'default',ver:1,pin:false,conv:null,url:'play.eagle3d.example/a/notetest'}]}
   ],
   members:[['Alex Morgan','a@example.com','Owner','Active now'],['Sam Rivera','b@example.com','Admin','2 hours ago'],['Jordan Lee','c@example.com','Editor','Yesterday'],['Casey Kim','d@example.com','Viewer','Dec 3, 2026']],
   teamName:'Personal workspace'
@@ -725,7 +862,7 @@ const DB={
    {name:'Training_Sim',build:'training-sim',ver:1,status:'paused',upd:'2026-11-20',desc:'Safety training simulation.',vers:mkVers([210],['First upload'])}
   ],
   builds:['lobby','product-demo','training-sim'],
-  apps:[{name:'lobby-old',updated:'Oct 12, 2026',conv:null,links:[{cfg:'default',ver:'v2',desc:'Old lobby scene',url:'play.eagle3d.example/a/lobby-old'}]}],
+  apps:[{name:'lobby-old',updated:'Oct 12, 2026',size:'0.17 GB',vers:[{v:2,note:'Old lobby scene',up:'Oct 12, 2026',size:'85 MB'},{v:1,note:'First upload',up:'Sep 20, 2026',size:'85 MB'}],links:[{cfg:'default',ver:2,pin:false,conv:null,url:'play.eagle3d.example/a/lobby-old'}]}],
   members:[['Priya Shah','p@example.com','Owner','Today'],['Alex Morgan','a@example.com','Editor','Active now'],['Mateo Cruz','m@example.com','Admin','Yesterday'],['Lena Fischer','l@example.com','Viewer','Dec 6, 2026'],['Omar Haddad','o@example.com','Editor','Dec 1, 2026']]
  }
 };
@@ -752,11 +889,13 @@ const fmtD=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',
  if(pr.get('view')==='list')S.view='list';
  if(pr.get('empty')==='1')S.empty=true;
  if(pr.get('sec'))S.vsec=pr.get('sec');
+ if(pr.get('allmoved')==='1')S._allmoved=1;
+ if(pr.get('filter')==='nm')S.lf='nm';
 })();
 
 /* ---------- nav ---------- */
 const NAV=[
- {g:'Stream',items:[['projects','Projects','folder'],['legacy','Streaming Apps','apps','Legacy'],['multiplayer','Multiplayer Servers','server','Free'],['showcase','Showcase','image']]},
+ {g:'Stream',items:[['projects','Projects','folder'],['legacy','Streaming Apps','apps','Old'],['multiplayer','Multiplayer Servers','server','Free'],['showcase','Showcase','image']]},
  {g:'Infrastructure',items:[['machines','Cloud Machines','cloud'],['computers','Your Computers','monitor']]},
  {g:'Account',items:[['usage','Usage & Billing','card'],['plans','Plans','tag'],['analytics','Analytics','chart'],['team','Team','users'],['developer','Developer','code']]}
 ];
@@ -954,7 +1093,7 @@ function npView(){
   foot:`<button class="btn" data-act="npback">Back</button><span class="sp"></span><button class="btn" data-act="mclose">Cancel</button><button class="btn pri" id="npcreate" data-act="npcreate" ${NP.name.trim()&&!dup?'':'disabled'}>Create project</button>`};
 }
 function createProject(o){
- const d=db();d.projects.unshift({name:o.name,build:o.build,ver:o.ver,status:'live',upd:'2026-12-10',desc:o.desc||'',vers:mkVers(o.ver===3?[20,20,20]:[20],o.ver===3?['','Test note 2','Test note 1']:[''])});
+ const d=db();d.projects.unshift({name:o.name,build:o.build,ver:o.ver,status:'live',upd:'2026-12-10',desc:o.desc||'',vers:o.vers||mkVers(o.ver===3?[20,20,20]:[20],o.ver===3?['','Test note 2','Test note 1']:[''])});
  if(o.ver!==3&&o.ver!==1){}
 }
 
@@ -1095,20 +1234,89 @@ PAGES.projects=r=>{
 };
 
 /* ---------- Legacy ---------- */
+const LBASE='play.eagle3d.example/p/';
+const lgLatest=a=>Math.max(...a.vers.map(v=>v.v));
+const lgVer=(a,l)=>l.pin?l.ver:lgLatest(a);
+const lgNote=(a,l)=>{const v=a.vers.find(x=>x.v===lgVer(a,l));return v?v.note:''};
+const lgPairs=()=>{const o=[];db().apps.forEach(a=>a.links.forEach((l,i)=>o.push([a,l,i])));return o};
+const lgStat=a=>{const m=a.links.filter(l=>l.conv).length,n=a.links.length;return m===n?['live','All moved','check']:m?['paused','Partly moved','']:['plain','Not moved','']};
+const lgDiagram=()=>`<div class="dg" role="img" aria-label="Before: app, settings and link as three separate things. After: one project with one link."><div class="dg-side"><div class="dg-row"><span class="dg-b">${ic('apps')}App</span><span class="dg-b">${ic('sliders')}Settings</span><span class="dg-b">${ic('link')}Link</span></div><div class="dg-cap">Old: 3 separate things</div></div>${ic('arrow')}<div class="dg-side"><div class="dg-row"><span class="dg-b new">${ic('folder')}Project</span></div><div class="dg-cap">New: one project, one link</div></div></div>`;
+function lgSummary(){
+ const all=lgPairs(),n=all.length,m=all.filter(x=>x[1].conv).length;
+ if(n&&m===n)return `<div class="card lg-sum done"><div class="lg-done"><span class="ok">${ic('check')}</span><div><h2>All links are in Projects</h2><p>Old links still work. Nothing was deleted.</p><div class="lg-seg" style="margin:12px 0 0">${all.map(()=>'<i class="on"></i>').join('')}</div></div></div><div style="display:flex;align-items:center"><a class="btn pri lg" href="#/projects">Go to Projects${ic('arrow')}</a></div></div>`;
+ return `<div class="card lg-sum"><div><div class="lg-big">${m} of ${n}<small> links moved to Projects</small></div><div class="lg-seg" role="img" aria-label="${m} of ${n} links moved">${all.map(x=>`<i class="${x[1].conv?'on':''}"></i>`).join('')}</div><div class="lg-leg"><span class="g">Moved</span><span>Not moved</span></div></div>
+ <div class="lg-mid">${lgDiagram()}</div>
+ <div style="display:flex;align-items:center"><ul class="lg-chk"><li>${ic('check')}Old links keep working</li><li>${ic('check')}Nothing is deleted</li><li>${ic('check')}Takes one click</li></ul></div></div>`;
+}
+function lgChips(){
+ const all=lgPairs(),mv=all.filter(x=>x[1].conv).length,c={all:all.length,nm:all.length-mv,mv};
+ return [['all','All'],['nm','Not moved'],['mv','Moved']].map(f=>`<button class="chip ${S.lf===f[0]?'on':''}" data-act="lfilter" data-a="${f[0]}" aria-pressed="${S.lf===f[0]}">${f[1]} <b>${c[f[0]]}</b></button>`).join('');
+}
+function lgRow(a,l,i){
+ const mv=!!l.conv,ev=lgVer(a,l),note=lgNote(a,l);
+ const act=mv?`<a class="open" href="#/projects/${esc(l.conv)}">Open ${esc(l.conv)} ${ic('arrow')}</a><span class="hlp">Old link still works</span>`:`<button class="btn pri" data-act="convert" data-a="${esc(a.name)}" data-l="${i}">Move to project ${ic('arrow')}</button>`;
+ return `<div class="lk ${mv?'mv':''} ${S.lflash===a.name+i?'flash':''}"><div class="c-link"><span class="mono lk-url" title="${esc(l.url)}">${esc(l.url).replace(/\//g,'/<wbr>')}</span><button class="ib" data-act="copy" data-a="https://${esc(l.url)}" aria-label="Copy link ${esc(l.url)}" title="Copy link">${ic('copy')}</button></div>
+ <div class="lk-meta"><div class="c-set" data-lb="Settings">${esc(l.cfg)}</div><div class="c-ver" data-lb="Version">v${ev}${l.pin?'<span class="mini">pinned</span>':'<span class="mini lat" data-tip="Follows the newest version automatically">latest</span>'}</div></div>
+ <div class="c-note ${note?'':'none'}" data-lb="Note" ${note?`title="${esc(note)}" data-tip="${esc(note.length>70?note:'')}"`:''}>${note?esc(note):'No note'}</div>
+ <div class="c-st">${mv?`<span class="pill live plain lgp">${ic('check')}Moved</span>`:`<span class="pill plain lgp">Not moved</span>`}</div>
+ <div class="c-act">${act}</div></div>`;
+}
+function lgList(){
+ const q=S.lq.trim().toLowerCase();let out='',any=false;
+ db().apps.forEach(a=>{
+  const rows=a.links.map((l,i)=>[l,i]).filter(([l])=>(S.lf==='all'||(S.lf==='mv')===!!l.conv)&&(!q||(a.name+' '+l.url+' '+l.cfg).toLowerCase().includes(q)));
+  if(!rows.length)return;any=true;
+  const st=lgStat(a),m=a.links.filter(l=>l.conv).length;
+  out+=`<section class="card lg-app" aria-label="${esc(a.name)}"><div class="lg-ah"><div class="lg-th">${thumb(a.name)}</div><div class="lg-ai"><h3 title="${esc(a.name)}">${esc(a.name)}</h3><div class="meta">${a.vers.length} version${a.vers.length>1?'s':''} · ${a.size} · Updated ${a.updated.replace(', 2026','')}</div></div><span class="lg-prog">${m} of ${a.links.length} link${a.links.length>1?'s':''} moved</span><span class="pill ${st[0]} lgp ${st[0]==='live'?'plain':st[0]==='plain'?'plain':''}">${st[2]?ic(st[2]):''}${st[1]}</span></div>
+  <div class="lkh" role="presentation"><span>Link</span><span>Settings <span data-tip="Viewer settings used by this link" tabindex="0" aria-label="Viewer settings used by this link" style="display:inline-flex">${ic('info')}</span></span><span>Version</span><span>Note</span><span>Status</span><span></span></div>${rows.map(([l,i])=>lgRow(a,l,i)).join('')}</section>`;
+ });
+ return any?out:`<div class="lg-empty"><b>No links match</b><p>Try another filter or a different search.</p><button class="btn" data-act="lclear">Show all links</button></div>`;
+}
+function paintLegacy(keepSearch){
+ if(!$('#lglist'))return;
+ $('#lgsum').innerHTML=lgSummary();$('#lgchips').innerHTML=lgChips();$('#lglist').innerHTML=lgList();
+}
 PAGES.legacy=()=>{
- const apps=db().apps;
- return {crumbs:[['Stream'],['Streaming Apps (Legacy)']],html:phead('Streaming Apps <span class="tag" style="margin-left:4px">Legacy</span>','Apps and their stream links from the previous version of the panel.',`<button class="btn" data-act="toast" data-a="Opening documentation…">${ic('ext')}Docs</button>`)+
- `<div class="callout">${ic('info','lead')}<div class="tx"><b>Move your apps to Projects</b> — copy build, versions and viewer settings in one click. Existing links keep working.</div><div class="cacts"><button class="btn sm" data-act="toast" data-a="Opening guide…">Learn more</button></div></div>`+
- apps.map(a=>`<div class="card legacy-app"><div class="ch"><h3 class="mono" style="font-size:14px">${a.name}</h3><span class="meta">· ${a.links.length} link${a.links.length>1?'s':''} · Updated ${a.updated}</span><span class="sp"></span>${a.conv?`<span class="muted">In project:</span> <a href="#/projects/${a.conv}" style="font-weight:600">${a.conv} ${ic('arrow')}</a>`:`<button class="btn pri sm" data-act="convert" data-a="${a.name}">${ic('arrow')}Convert to project</button>`}</div>
- <table class="t"><thead><tr><th>Config</th><th>Stream link</th><th>Version</th><th>Description</th><th class="r"></th></tr></thead><tbody>${a.links.map(l=>`<tr><td class="nm">${l.cfg}</td><td class="tr mono">${l.url}</td><td>${l.ver}</td><td class="tr">${l.desc}</td><td><div class="rowacts"><button class="btn sm ghost" data-act="copy" data-a="https://${l.url}">${ic('copy')}Copy link</button>${a.conv?'':`<button class="btn sm" data-act="convert" data-a="${a.name}">Convert to project</button>`}</div></td></tr>`).join('')}</tbody></table></div>`).join('')};
+ S.lf=S.lf||'all';S.lq=S.lq||'';
+ return {crumbs:[['Stream'],['Streaming Apps']],html:phead('Streaming Apps','Your apps from the old panel. They keep working — move them to Projects when you’re ready.',`<button class="btn ghost" data-act="howproj">${ic('help')}How Projects work</button><a class="btn" href="#/projects">Go to Projects${ic('arrow')}</a>`,'<span class="pill plain" style="font-weight:500">Old system</span>')+
+ `<div id="lgsum">${lgSummary()}</div><div class="lg-tb"><div class="lg-chips" id="lgchips" role="group" aria-label="Filter links">${lgChips()}</div><div class="field">${ic('search')}<input class="inp tb-s" id="lq" placeholder="Search apps or links" aria-label="Search apps or links" value="${esc(S.lq)}"></div></div><div id="lglist">${lgList()}</div>`};
 };
-function convertModal(name){
- const a=db().apps.find(x=>x.name===name);const nm=name[0].toUpperCase()+name.slice(1);
- let cv={name:'Project_'+name,desc:a.links[0].desc};
- modal(()=>({title:'Convert to project',body:`<div><label class="lbl" for="cvn">Project name</label><input class="inp" id="cvn" data-af value="${esc(cv.name)}"><div class="fh">Link: <span class="mono">${BASE}${slug(cv.name)}</span></div></div>
- <div><label class="lbl" for="cvv">Version</label><select class="inp" id="cvv"><option>Latest (auto-updates)</option><option>v3</option><option>v2</option><option>v1</option></select></div>
- <div><label class="lbl" for="cvd">Description</label><textarea class="inp" id="cvd" rows="2" maxlength="300">${esc(cv.desc)}</textarea><div class="fh">Taken from the newest version’s note.</div></div>
- <div class="note-g">${ic('check')}<span>Your existing links keep working.</span></div>`,foot:`<button class="btn" data-act="mclose">Cancel</button><button class="btn pri" data-act="cvgo" data-a="${name}">Convert to project</button>`}));
+function moveLink(a,l,name,ver,desc){
+ const latest=ver==null||ver==='latest';
+ createProject({name,build:a.name,ver:latest?lgLatest(a):+ver,desc:desc==null?lgNote(a,l):desc,vers:a.vers.map(v=>({v:v.v,note:v.note,up:v.up,size:v.size}))});
+ l.conv=name;
+}
+function cvName(v){
+ const n=v.trim().replace(/\s+/g,'_'),dup=db().projects.some(p=>p.name.toLowerCase()===n.toLowerCase());
+ $('#cvurl').innerHTML='Link: <span class="mono">'+LBASE+(slug(v)||'your-project')+'</span>';
+ $('#cverr').textContent=dup?'A project with this name already exists.':'';
+ $('#cvgo').disabled=!n||dup;$('#cvto').textContent=n||'New project';
+}
+function convertModal(name,li){
+ const a=db().apps.find(x=>x.name===name);
+ let i=li==null||li===''||isNaN(+li)?a.links.findIndex(l=>!l.conv):+li;if(i<0)i=0;
+ const l=a.links[i];const nm=l.cfg==='default'?a.name:a.name+'_'+l.cfg;
+ const note=lgNote(a,l);
+ modal(()=>({title:'Move to a project',body:`<div class="mvx"><div><small>From</small><b>${esc(a.name)}</b><span class="s">link “${esc(l.cfg)}”</span></div>${ic('arrow')}<div class="to"><small>To</small><b id="cvto">${esc(nm)}</b><span class="s">new project</span></div></div>
+ <div><label class="lbl" for="cvn">Project name</label><input class="inp" id="cvn" data-af autocomplete="off" value="${esc(nm)}"><div class="fh" id="cvurl">Link: <span class="mono">${LBASE}${slug(nm)}</span></div><div class="fh err" id="cverr"></div></div>
+ <div><label class="lbl" for="cvv">Version</label><select class="inp" id="cvv"><option value="latest">Latest — updates automatically</option>${[...a.vers].sort((x,y)=>y.v-x.v).map(v=>`<option value="${v.v}">v${v.v} only</option>`).join('')}</select></div>
+ <div><label class="lbl" for="cvd">Description</label><textarea class="inp" id="cvd" rows="2" maxlength="300">${esc(note)}</textarea><div class="fh" style="display:flex;justify-content:space-between;gap:12px"><span>From the newest version’s note. You can edit it.</span><span id="cvcnt">${note.length}/300</span></div></div>
+ <div class="cpbox"><h4>What gets copied</h4><ul class="lg-chk"><li>${ic('check')}Build and all versions</li><li>${ic('check')}Viewer settings (“${esc(l.cfg)}”)</li><li>${ic('check')}Description</li></ul></div>
+ <div class="note-g">${ic('check')}<span>Your old link keeps working.</span></div>`,
+ foot:`<button class="btn" data-act="mclose">Cancel</button><button class="btn pri" id="cvgo" data-act="cvgo" data-a="${esc(a.name)}" data-l="${i}">Create project</button>`}));
+ cvName(nm);
+}
+function cvCreate(an,i){
+ const a=db().apps.find(x=>x.name===an),l=a.links[i],n=($('#cvn').value.trim()||a.name).replace(/\s+/g,'_');
+ if(db().projects.some(p=>p.name.toLowerCase()===n.toLowerCase()))return;
+ moveLink(a,l,n,$('#cvv').value,$('#cvd').value);
+ closeModal();S.lflash=an+i;
+ if(parse().page==='legacy')paintLegacy();toast('Project '+n+' created');
+}
+function howModal(){
+ modal(()=>({title:'How Projects work',body:`<p class="muted">A project bundles everything you used to manage separately into one place, with one link to share.</p><div class="hw-dg">${lgDiagram()}</div>
+ <ol class="hs"><li><span class="ico">${ic('upload')}</span><div><b>1. Upload a build</b><span>Add your packaged app. Every upload becomes a new version.</span></div></li><li><span class="ico">${ic('sliders')}</span><div><b>2. Set viewer settings</b><span>Choose how viewers see and control your stream.</span></div></li><li><span class="ico">${ic('link')}</span><div><b>3. Share one link</b><span>Send the project link. Update the build any time without changing it.</span></div></li></ol>`,
+ foot:`<button class="btn" data-act="mclose">Close</button><a class="btn pri" href="#/projects" data-act="mclose">Go to Projects${ic('arrow')}</a>`}));
 }
 
 /* ---------- Usage ---------- */
@@ -1198,8 +1406,11 @@ const A={
  savegen(el){const p=prj(el.dataset.a),n=$('#rn').value.trim().replace(/\s+/g,'_');if(!n){toast('Name can’t be empty');return}p.desc=$('#rd').value;const old=p.name;p.name=n;if(old!==n){S.cfg[S.account+':'+n]=S.cfg[S.account+':'+old];S.doms[n]=S.doms[old]}toast('Settings saved');if(old!==n)location.hash='#/projects/'+n+'/settings';else render()},
  delproj(el){const p=prj(el.dataset.a);closePop();modal(()=>({title:'Delete project',body:`<div class="note-a">${ic('warn')}<span>This removes the link <span class="mono">${BASE}${slug(p.name)}</span> permanently.</span></div><div><label class="lbl" for="dc">Type <b class="mono">${esc(p.name)}</b> to confirm</label><input class="inp" id="dc" data-af autocomplete="off"></div>`,foot:`<button class="btn" data-act="mclose">Cancel</button><button class="btn dng solid" id="dcb" data-act="delprojok" data-a="${esc(p.name)}" disabled>Delete project</button>`}))},
  delprojok(el){const d=db();d.projects=d.projects.filter(p=>p.name!==el.dataset.a);closeModal();location.hash='#/projects';render();toast('Project deleted')},
- convert(el){convertModal(el.dataset.a)},
- cvgo(el){const a=db().apps.find(x=>x.name===el.dataset.a),n=($('#cvn').value.trim()||'Project_'+a.name).replace(/\s+/g,'_');createProject({name:n,build:a.name,ver:3,desc:$('#cvd').value});a.conv=n;closeModal();render();toast('Converted to project '+n)},
+ convert(el){convertModal(el.dataset.a,el.dataset.l)},
+ lfilter(el){S.lf=el.dataset.a;paintLegacy()},
+ lclear(){S.lf='all';S.lq='';const i=$('#lq');if(i)i.value='';paintLegacy()},
+ howproj(){howModal()},
+ cvgo(el){cvCreate(el.dataset.a,+el.dataset.l)},
  invite(){modal(()=>({title:'Invite member',body:`<div><label class="lbl" for="ie">Email address</label><input class="inp" id="ie" data-af type="email" placeholder="name@example.com"></div><div><label class="lbl" for="ir">Role</label><select class="inp" id="ir"><option>Admin</option><option selected>Editor</option><option>Viewer</option></select><div class="fh">Editors can create and change projects. Viewers can only look.</div></div>`,foot:`<button class="btn" data-act="mclose">Cancel</button><button class="btn pri" data-act="invgo">Send invite</button>`}))},
  invgo(){const e=$('#ie').value.trim();if(!/.+@.+\..+/.test(e)){$('#ie').focus();toast('Enter a valid email address');return}db().members.push([e.split('@')[0],e,$('#ir').value,'Invited']);closeModal();render();toast('Invite sent to '+e)},
  rmember(el){const m=db().members.splice(+el.dataset.a,1)[0];render();toast(m[0]+' removed')},
@@ -1256,6 +1467,9 @@ document.addEventListener('input',e=>{
  else if(t.dataset.k&&parse().a){const p=prj(parse().a),c=cfgOf(p);c.draft[t.dataset.k]=t.type==='number'?+t.value:t.value;updateDirty()}
  else if(t.id==='npname'){NP.name=t.value;const dup=db().projects.some(p=>p.name.toLowerCase()===t.value.trim().toLowerCase());$('#npurl').innerHTML='Link: <span class="mono">'+BASE+(slug(t.value)||'your-project')+'</span>';$('#nperr').textContent=dup?'A project with this name already exists.':'';$('#npcreate').disabled=!t.value.trim()||dup}
  else if(t.id==='npdesc'){NP.desc=t.value;$('#npcnt').textContent=t.value.length+'/300'}
+ else if(t.id==='lq'){S.lq=t.value;paintLegacy(1)}
+ else if(t.id==='cvn'){cvName(t.value)}
+ else if(t.id==='cvd'){$('#cvcnt').textContent=t.value.length+'/300'}
  else if(t.id==='upnote'){$('#upcnt').textContent=t.value.length+'/300'}
  else if(t.id==='dc'){const p=prj(parse().a)||prj($('#dcb').dataset.a);$('#dcb').disabled=t.value!==$('#dcb').dataset.a}
  else if(t.id==='rn'){const p=prj(parse().a);$('#rnw').innerHTML=t.value.trim()&&t.value.trim()!==p.name?`<div class="note-a">${ic('warn')}<span>Renaming changes the project link. The old link <span class="mono">${slug(p.name)}</span> will stop working.</span></div>`:''}
@@ -1321,10 +1535,10 @@ addEventListener('hashchange',()=>{S._keep=0;const r=parse(),key=r.page+'/'+(r.a
 document.addEventListener('input',e=>{if(e.target.id==='dc'){}});
 window.addEventListener('error',e=>{const d=document.createElement('pre');d.id='selftest-error';d.style.cssText='position:fixed;top:0;left:0;z-index:999;background:#a00;color:#fff;padding:8px;margin:0;font-size:12px';d.textContent='JS ERROR: '+e.message+' @'+e.lineno;document.body.appendChild(d)});
 
-applyTheme();render();
+applyTheme();if(S._allmoved)db().apps.forEach(a=>a.links.forEach((l,i)=>{if(!l.conv)moveLink(a,l,i?a.name+'_'+l.cfg:a.name)}));render();
 (function(){const q=new URLSearchParams((location.hash.split('?')[1]||'')+'&'+location.search.slice(1)),o=q.get('open');
  if(q.get('dirty')){const p=prj(parse().a);if(p){const c=cfgOf(p);c.draft.codec='AV1';c.draft.maxLen=30;paintV(p);updateDirty()}}
- if(o==='newproj'){newProj('notetest')}else if(o==='newproj2'){newProj('notetest');NP.step=2;NP.name='Notetest Demo';paintModal()}else if(o==='cmd')openCmd();else if(o==='convert')convertModal('notetest');else if(o==='acct')A.acctmenu($('.acct'));else if(o==='delete')A.delproj({dataset:{a:'Factory_Twin'}});})();
+ if(o==='newproj'){newProj('notetest')}else if(o==='newproj2'){newProj('notetest');NP.step=2;NP.name='Notetest Demo';paintModal()}else if(o==='cmd')openCmd();else if(o==='how')howModal();else if(o==='convert')convertModal('notetest');else if(o==='acct')A.acctmenu($('.acct'));else if(o==='delete')A.delproj({dataset:{a:'Factory_Twin'}});})();
 </script>
 </body>
 </html>
