@@ -1,0 +1,28 @@
+C="/c/Program Files/Google/Chrome/Application/chrome.exe"
+shot(){ "$C" --headless=new --disable-gpu --hide-scrollbars --window-size=${3:-1440,900} --virtual-time-budget=3000 --enable-logging=stderr --v=0 --screenshot="E:/claude/design/cp-redesign/shots/$1.png" "file:///E:/claude/design/cp-redesign/index.html#/$2" 2>&1 | grep -i "CONSOLE" ; }
+shot projects "projects"
+shot project-viewer "projects/Showroom_Configurator/viewer"
+shot project-builds "projects/Showroom_Configurator/builds"
+shot project-overview "projects/Showroom_Configurator/overview"
+shot legacy "legacy"
+shot usage "usage"
+shot team "team"
+shot team-account "projects?account=team"
+shot projects-light "projects?theme=light"
+shot projects-list "projects?view=list"
+shot empty "projects?empty=1"
+shot sharing "projects/Factory_Twin/sharing"
+shot settings "projects/Factory_Twin/settings"
+shot plans "plans"
+shot analytics "analytics"
+shot mobile "projects" 560,900
+shot tablet "projects" 1000,800
+echo done
+shot modal-new "projects?open=newproj"
+shot modal-new2 "projects?open=newproj2"
+shot cmd "projects?open=cmd"
+shot convert "legacy?open=convert"
+shot acct-menu "projects?account=team&open=acct"
+shot viewer-dirty "projects/Showroom_Configurator/viewer?dirty=1"
+shot branding "projects/Showroom_Configurator/viewer?sec=Branding"
+shot picture "projects/Showroom_Configurator/viewer?sec=Picture%20quality"
