@@ -307,7 +307,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:var(--fs-
 .vlinks a{display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border-radius:var(--r-sm);color:var(--muted);cursor:pointer;text-decoration:none!important;font-size:var(--fs-sm);font-weight:500;white-space:nowrap;flex:none}
 .vlinks a:hover{background:var(--hover);color:var(--text)}
 .vlinks a.on{background:var(--surface-2);color:var(--text);box-shadow:inset 2px 0 0 var(--accent)}
-.vpanel{min-height:520px;min-width:0}
+.vpanel{min-height:820px;min-width:0}
 .vpanel h2{font-size:var(--fs-xl);font-weight:600;margin-bottom:4px;line-height:28px}
 .vpanel .shd{color:var(--muted);margin-bottom:20px}
 .grp{margin-bottom:24px}
@@ -337,6 +337,64 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:var(--fs-
 .mock .ld{width:120px;height:4px;border-radius:4px;background:var(--surface-3);overflow:hidden}
 .mock .ld i{display:block;width:55%;height:100%;background:var(--accent)}
 .mock .cap{font-size:11px;color:var(--muted)}
+
+/* viewer experience v2 */
+.vbar{display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.vbar .field{flex:0 1 340px;min-width:0}
+.vbar .field kbd{position:absolute;right:8px;top:5px}
+.vbar .sp{flex:1}
+.vadv{display:inline-flex;align-items:center;gap:8px;font-size:var(--fs-sm);font-weight:500;color:var(--muted);cursor:pointer}
+.vg{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);padding:16px 10px 4px;flex:none}
+.vg:first-child{padding-top:2px}
+.vlinks a .nm{overflow:hidden;text-overflow:ellipsis}
+.vlinks a .cnt{margin-left:auto;min-width:18px;height:18px;padding:0 6px;border-radius:99px;background:var(--amber-bg);color:var(--amber);font-size:11px;font-weight:600;display:grid;place-items:center}
+.vlinks a .cnt:empty{display:none}
+.eyb{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-bottom:2px}
+.grp>h4.rh{display:flex;justify-content:space-between;align-items:baseline}
+.grp>h4.rh a{font-size:var(--fs-xs);font-weight:500;cursor:pointer;text-transform:none;letter-spacing:0}
+.vs .lb{display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px}
+.vs .dfl{font-size:11px;font-weight:400;color:var(--faint)}
+.vs .tg2{font-size:11px;font-weight:600;line-height:16px;padding:0 6px;border-radius:99px;background:var(--surface-3);color:var(--muted)}
+.vs .tg2.beta{background:var(--accent-bg);color:var(--accent-text)}
+.vs .md{display:none;width:7px;height:7px;border-radius:50%;background:var(--amber);flex:none}
+.vs.mod .md{display:inline-block}
+.vs .rs{display:none;border:0;background:none;padding:0;color:var(--accent-text);cursor:pointer;font-size:var(--fs-xs);font-weight:500}
+.vs .rs:hover{text-decoration:underline}
+.vs.mod:hover .rs,.vs.mod:focus-within .rs{display:inline}
+.vs .hp a{cursor:pointer}
+.vs .need{display:none;font-size:var(--fs-xs);color:var(--faint);margin-top:2px}
+.vs.dis .need{display:block}
+.vs.dis.nest+.vs.dis.nest .need{display:none}
+.vs.dis .lb,.vs.dis .hp,.vs.dis .ct{opacity:.5}
+.vs .old{font-size:11px;color:var(--faint);margin-top:3px;font-style:italic}
+.vs .ct .chips{display:flex;gap:6px}
+.vs .ct .chip svg{width:11px;height:11px;margin-left:2px;vertical-align:-1px}
+.vs .ct .u{min-width:28px}
+.vs.col{flex-direction:column;align-items:stretch;gap:10px}
+.vs.col .ct{width:100%;flex:1 1 auto}
+.vs.col .ct .inp.wm{flex:1;width:auto}
+.vs.nest{position:relative;padding-left:48px;border-bottom:0;background:color-mix(in srgb,var(--surface-2) 55%,var(--surface))}
+.vs.nest::before{content:"";position:absolute;left:26px;top:0;bottom:0;border-left:2px solid var(--border-2)}
+.vs.nest+.vs:not(.nest){border-top:1px solid var(--border)}
+.vs:has(+.vs.nest){border-bottom:0}
+.vs.nest:last-child{border-bottom:0}
+.cbs{display:grid;grid-template-columns:1fr 1fr;gap:2px 24px;width:100%}
+.cbx{display:flex;align-items:center;gap:10px;min-height:32px;border:0;background:none;padding:0;cursor:pointer;text-align:left;font-size:var(--fs-sm);color:var(--text)}
+.cbx .bx{width:16px;height:16px;border:1px solid var(--border-2);border-radius:4px;display:grid;place-items:center;flex:none;background:var(--surface)}
+.cbx .bx svg{width:12px;height:12px;stroke-width:2.5;color:#fff;opacity:0}
+.cbx[aria-checked=true] .bx{background:var(--accent);border-color:var(--accent)}
+.cbx[aria-checked=true] .bx svg{opacity:1}
+.cbx[disabled]{cursor:not-allowed}
+.vcols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.vmain{min-width:0}
+.vprev{position:sticky;top:0;display:flex;flex-direction:column;gap:10px}
+.vprev .seg{align-self:flex-start}
+.vprev .mock{aspect-ratio:16/10}
+.pvtab{position:absolute;left:10px;top:8px;display:flex;align-items:center;gap:6px;height:20px;padding:0 8px;border-radius:6px 6px 0 0;background:var(--surface);border:1px solid var(--border-2);font-size:10px;color:var(--muted);max-width:70%}
+.pvtab i{width:10px;height:10px;border-radius:2px;background:var(--surface-3);flex:none}.pvtab i.on{background:var(--accent)}
+.pvtab span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:1279px){.vcols{grid-template-columns:minmax(0,1fr)}.vprev{order:-1;position:static;margin-bottom:20px}.vprev .mock{aspect-ratio:16/6}}
+@media (hover:none){.vs.mod .rs{display:inline}}
 
 /* misc */
 .share-row{display:flex;gap:12px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--border)}
@@ -691,7 +749,14 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:var(--fs-
   /* viewer */
   .vx{grid-template-columns:1fr;gap:16px}
   .vsub{position:static}
-  .vsub .field kbd{display:none}
+  .vbar .field kbd{display:none}
+  .vbar{gap:10px}.vbar .field{flex:1 1 100%}.vbar .sp{display:none}.vbar .btn{flex:1}
+  .vg{padding:0 4px;display:flex;align-items:center}.vg:first-child{padding-top:0}
+  .vprev{display:none}
+  .vs .rs{display:inline}.vs:not(.mod) .rs{display:none}
+  .vs.nest{padding-left:36px}.vs.nest::before{left:18px}
+  .vs.col .ct{flex-wrap:wrap}.vs.col .ct .inp.wm{flex:1 1 100%}
+  .cbs{grid-template-columns:1fr 1fr;gap:2px 12px}
   .vlinks{flex-direction:row;overflow-x:auto;gap:8px;margin:0 -16px;padding:2px 16px;scrollbar-width:none}
   .vlinks a{height:36px;padding:0 14px;border:1px solid var(--border-2);border-radius:99px;box-shadow:none}
   .vlinks a.on{background:var(--accent-bg);border-color:var(--accent);color:var(--text);box-shadow:none}
@@ -702,6 +767,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:var(--fs-
   .srow .seg{display:flex;width:100%;overflow-x:auto}
   .srow .seg button{flex:1;min-width:max-content}
   .srow.tg{flex-direction:row;align-items:center}
+  .vs.col{flex-direction:column;align-items:stretch}
   .srow.tg .ct{width:auto}
   .grp>h4{margin-bottom:10px}
   .mock{aspect-ratio:16/10}
@@ -776,6 +842,7 @@ body:not(.mobile).hasdirty{--bo:0px}
 <div id="proto"><div class="pp" id="pbody" role="group" aria-label="Prototype controls"><b>Prototype controls</b>
   <label><input type="checkbox" id="pEmpty"> Show empty state</label>
   <label><input type="checkbox" id="pTeam"> Team account</label>
+  <label><input type="checkbox" id="pOld"> Show old names</label>
   <button class="btn sm" data-act="selfcheck">Run overflow self-check</button>
 </div><button class="pbtn" data-act="proto" aria-expanded="false" aria-controls="pbody"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Prototype</button></div>
 <div id="layer"></div>
@@ -828,6 +895,7 @@ const P={
  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
  term:'<path d="m5 8 4 4-4 4M12 17h7"/><rect x="2.500" y="3.500" width="19" height="17" rx="2"/>',
+ chat:'<path d="M4 5h16v11H9l-5 4z"/>',
  server:'<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.500h.01M7 16.500h.01"/>'
 };
 const ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||''}</svg>`;
@@ -868,11 +936,8 @@ const DB={
 };
 const TEAM_ACC={name:'Northwind Studio',init:'NS',role:'Editor'};
 const KEYS=[{n:'Production',k:'e3d_live_••••••••9f2a',c:'Nov 12, 2026',u:'Today'},{n:'CI pipeline',k:'e3d_live_••••••••41bc',c:'Oct 3, 2026',u:'Dec 8, 2026'}];
-const DEF={password:false,passwordValue:'',anon:false,maxLen:60,warn:2,idle:true,idleMin:10,idleCount:2,region:'Global (auto)',
- showSettings:true,moveSettings:false,screenshot:true,fullscreen:true,iosFs:false,autoplay:true,popups:true,taps:true,cursor:false,mouseMode:'Hovering',
- quality:'High',codec:'H264',resolution:'Dynamic',resW:1920,resH:1080,voiceChat:false,mic:false,
- crashEmail:true,turnedAway:true,noStart:true,launchArgs:'-RenderOffScreen -ResX=1920 -ResY=1080',appendParams:false,consoleCmds:'stat fps\nr.ScreenPercentage 100'};
-const S={account:'me',theme:'dark',view:'grid',sort:'name',q:'',empty:false,dismissed:false,userRail:false,navOpen:false,vsec:'Session & access',vq:'',brandPrev:'Queue',bsel:0,cfg:{},doms:{},mid:{}};
+const DEF={};
+const S={account:'me',theme:'dark',view:'grid',sort:'name',q:'',empty:false,dismissed:false,userRail:false,navOpen:false,vsec:'Link & security',vq:'',vstage:'Waiting room',vadv:false,oldnames:false,bsel:0,cfg:{},doms:{},mid:{}};
 const db=()=>DB[S.account];
 const prj=n=>db().projects.find(p=>p.name===n);
 const cfgOf=p=>{const k=S.account+':'+p.name;return S.cfg[k]||(S.cfg[k]={saved:{...DEF},draft:{...DEF}})};
@@ -888,7 +953,9 @@ const fmtD=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',
  S.theme=th==='light'?'light':'dark';
  if(pr.get('view')==='list')S.view='list';
  if(pr.get('empty')==='1')S.empty=true;
- if(pr.get('sec'))S.vsec=pr.get('sec');
+ if(pr.get('sec'))S._sec=pr.get('sec');
+ if(pr.get('oldnames')==='1')S.oldnames=true;
+ if(pr.get('advanced')==='1'||pr.get('adv')==='1')S.vadv=true;
  if(pr.get('allmoved')==='1')S._allmoved=1;
  if(pr.get('filter')==='nm')S.lf='nm';
 })();
@@ -1035,7 +1102,7 @@ function render(opts){
  const v=$('#view');v.innerHTML=html;
  if(newPage&&prevKey){v.classList.remove('fade');void v.offsetWidth;v.classList.add('fade')}
  $$('.ni[data-id]').forEach(a=>a.classList.toggle('on',a.dataset.id===r.page));
- $('#pEmpty').checked=S.empty;$('#pTeam').checked=S.account==='team';
+ $('#pEmpty').checked=S.empty;$('#pOld').checked=S.oldnames;$('#pTeam').checked=S.account==='team';
  document.title=(out.title||crumbs[crumbs.length-1][0])+' · Eagle 3D';
  if(out.after)out.after();
  if(!out.keepScroll)$('#content').scrollTop=0;
@@ -1043,8 +1110,9 @@ function render(opts){
 }
 /* post-render: stacked-table labels, truncation tooltips, scroll-fade edges */
 function labelTables(root){$$('table.t',root||document).forEach(t=>{t.classList.add('stack');const h=$$('thead th',t).map(x=>x.textContent.trim());$$('tbody tr',t).forEach(tr=>[...tr.children].forEach((td,i)=>{td.dataset.label=h[i]||'';if(td.classList.contains('tr')&&!td.title)td.title=td.textContent.trim()}))})}
+function vxNavScroll(){const n=$('#vnav'),a=n&&$('a.on',n);if(n&&a&&n.scrollWidth>n.clientWidth+2)n.scrollLeft=Math.max(0,a.offsetLeft-(n.clientWidth-a.offsetWidth)/2)}
 function fades(){$$('.tabs,.vlinks').forEach(e=>{const m=e.scrollWidth>e.clientWidth+2;e.classList.toggle('fl',m&&e.scrollLeft>4);e.classList.toggle('fr',m&&e.scrollLeft+e.clientWidth<e.scrollWidth-4)})}
-function decorate(){labelTables();fades();const on=$('.tabs a.on');if(on&&$('.tabs').scrollWidth>$('.tabs').clientWidth){const tb=on.parentElement;tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.offsetWidth)/2;fades()}}
+function decorate(){vxNavScroll();labelTables();fades();const on=$('.tabs a.on');if(on&&$('.tabs').scrollWidth>$('.tabs').clientWidth){const tb=on.parentElement;tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.offsetWidth)/2;fades()}}
 const PAGES={};
 
 /* ---------- Projects ---------- */
@@ -1099,93 +1167,196 @@ function createProject(o){
 
 /* ---------- Project detail ---------- */
 const PTABS=[['overview','Overview'],['builds','Builds'],['viewer','Viewer experience'],['sharing','Sharing & access'],['settings','Settings']];
-const VSEC=[['Session & access','session'],['Branding','palette'],['Viewer controls','mouse'],['Picture quality','sliders'],['Voice & microphone','mic'],['Notifications','mail'],['Developer','term']];
-const RES=['Dynamic','Custom'];
-function ROWS(c){return {
-'Session & access':{sub:'Control who can open the link and how long a session lasts.',groups:[
- ['Access',[
-  {t:'tog',k:'password',l:'Password protect link',h:'Viewers must enter a password before the stream starts.'},
-  {t:'text',k:'passwordValue',l:'Password',h:'Shared with viewers outside Eagle 3D.',show:c.password,ph:'Set a password',w:1},
-  {t:'tog',k:'anon',l:'Anonymous URL',h:'Hide the project name. The link uses a random ID instead.'},
-  {t:'seg',k:'region',l:'Region',h:'Where sessions are started.',o:['Global (auto)','United States']}]],
- ['Session length',[
-  {t:'seg',k:'maxLen',l:'Max session length',h:'Sessions end after this time.',o:[15,30,60,120],u:'min'},
-  {t:'num',k:'warn',l:'Warn before session ends',h:'Show a countdown to the viewer.',u:'min',p:[1,2,5]},
-  {t:'tog',k:'idle',l:'End session when idle',h:'Free up the machine when no one is interacting.'},
-  {t:'seg',k:'idleMin',l:'Idle time',h:'How long before the idle countdown starts.',o:[5,10,15],u:'min',show:c.idle},
-  {t:'seg',k:'idleCount',l:'Countdown',h:'How long the viewer can respond before the session ends.',o:[1,2,5],u:'min',show:c.idle}]]]},
-'Branding':{sub:'Images viewers see while they wait, load and press play.',groups:[],brand:1},
-'Viewer controls':{sub:'Choose which controls viewers get and how input behaves.',groups:[
- ['Toolbar',[
-  {t:'tog',k:'showSettings',l:'Show settings button',h:'Lets viewers open the stream settings menu.'},
-  {t:'tog',k:'moveSettings',l:'Let viewers move the settings button',h:'Viewers can drag it to a different corner.'},
-  {t:'tog',k:'screenshot',l:'Screenshot button',h:'Viewers can save an image of the stream.'},
-  {t:'tog',k:'fullscreen',l:'Fullscreen button',h:'Adds a fullscreen toggle to the toolbar.'},
-  {t:'tog',k:'iosFs',l:'iOS video-only fullscreen',h:'Uses the native iPhone player in fullscreen. Touch input is disabled.'}]],
- ['Behaviour',[
-  {t:'tog',k:'autoplay',l:'Autoplay',h:'Start streaming without a play button.'},
-  {t:'tog',k:'popups',l:'Pop-up messages',h:'Show status messages on top of the stream.'}]],
- ['Mouse & touch',[
-  {t:'tog',k:'taps',l:'Taps as mouse clicks',h:'Touch screens send a click where the viewer taps.'},
-  {t:'tog',k:'cursor',l:'Show browser cursor',h:'Show the system cursor on top of the stream.'},
-  {t:'seg',k:'mouseMode',l:'Mouse mode',h:'Hovering follows the pointer. Locked captures it.',o:['Hovering','Locked']}]]]},
-'Picture quality':{sub:'Higher quality needs more bandwidth from the viewer.',groups:[
- ['Video',[
-  {t:'seg',k:'quality',l:'Video quality',h:'Target quality for the stream.',o:['Low','Medium','High','Ultra']},
-  {t:'seg',k:'codec',l:'Codec',h:'H264 works on most devices. AV1 is more efficient on new hardware.',o:['H264','AV1','VP8','VP9']},
-  {t:'seg',k:'resolution',l:'Resolution',h:'Dynamic adapts to the viewer’s window.',o:RES},
-  {t:'res',l:'Custom resolution',h:'Fixed width and height in pixels.',show:c.resolution==='Custom'}]]]},
-'Voice & microphone':{sub:'Let viewers talk to each other or to the host.',groups:[
- ['Audio',[
-  {t:'tog',k:'voiceChat',l:'Voice chat between viewers',h:'Viewers in the same session can hear each other.'},
-  {t:'tog',k:'mic',l:'Viewer microphone',h:'Allow viewers to send audio into the application.'}]]]},
-'Notifications':{sub:'Emails sent to project editors.',groups:[
- ['Email',[
-  {t:'tog',k:'crashEmail',l:'Crash log email',h:'Send the log when the application crashes.'},
-  {t:'tog',k:'turnedAway',l:'Email when viewers are turned away',h:'Sent when all machines are busy.'},
-  {t:'tog',k:'noStart',l:'Email when a machine could not start',h:'Sent when a session fails to launch.'}]]]},
-'Developer':{sub:'Advanced options. Most projects do not need these.',groups:[
- ['Launch',[
-  {t:'mono',k:'launchArgs',l:'Launch arguments',h:'Passed to the application when it starts.'},
-  {t:'tog',k:'appendParams',l:'Append URL params',h:'Add the link’s query string to the launch arguments.'},
-  {t:'area',k:'consoleCmds',l:'Console commands at start',h:'One command per line, run after the app loads.'}]]]}
-}}
-const LABELS={};
-function rowHtml(r,c){
- if(r.show===false)return '';
- let ctl='';
- const v=c[r.k];
- if(r.t==='tog')ctl=toggle(v,`data-act="set" data-k="${r.k}" data-v="${!v}"`,r.l);
- else if(r.t==='seg')ctl=`<div class="seg" role="radiogroup" aria-label="${esc(r.l)}">${r.o.map(o=>`<button role="radio" aria-checked="${v===o}" data-act="set" data-k="${r.k}" data-v="${o}" data-n="${typeof o==='number'?1:0}">${o}${r.u&&typeof o==='number'?' '+r.u:''}</button>`).join('')}</div>`;
- else if(r.t==='num')ctl=`<div style="display:flex;gap:6px">${r.p.map(o=>`<button class="chip ${v===o?'on':''}" data-act="set" data-k="${r.k}" data-v="${o}" data-n="1">${o}</button>`).join('')}</div><input class="inp sm" type="number" min="0" data-k="${r.k}" value="${v}" aria-label="${esc(r.l)}"><span class="muted">${r.u}</span>`;
- else if(r.t==='text')ctl=`<input class="inp w" data-k="${r.k}" value="${esc(v)}" placeholder="${esc(r.ph||'')}" aria-label="${esc(r.l)}">`;
- else if(r.t==='mono')ctl=`<input class="inp wm" data-k="${r.k}" value="${esc(v)}" spellcheck="false" aria-label="${esc(r.l)}">`;
- else if(r.t==='area')ctl=`<textarea class="inp wm" rows="3" data-k="${r.k}" spellcheck="false" aria-label="${esc(r.l)}" >${esc(v)}</textarea>`;
- else if(r.t==='res')ctl=`<input class="inp sm" type="number" data-k="resW" value="${c.resW}" aria-label="Width"><span class="muted">×</span><input class="inp sm" type="number" data-k="resH" value="${c.resH}" aria-label="Height"><span class="muted">px</span>`;
- LABELS[r.k||'res']=r.l;
- return `<div class="srow ${r.t==='tog'?'tg':''}"><div class="lh"><div class="lb">${r.l}</div><div class="hp">${r.h}</div></div><div class="ct">${ctl}</div></div>`;
+const VGROUPS=['Access','Viewer','Stream','Audio','Admin'];
+const VCAT=[
+ {n:'Link & security',g:'Access',i:'key',s:'link',sub:'Control who can open your link and what it reveals.'},
+ {n:'Session time',g:'Access',i:'session',s:'session',sub:'Set how long sessions last and what happens when a viewer goes quiet.'},
+ {n:'Start & loading',g:'Viewer',i:'play',s:'start',sub:'What viewers see while they wait, load and press play.'},
+ {n:'On-screen controls',g:'Viewer',i:'panel',s:'controls',sub:'Choose which buttons and messages appear over the stream.'},
+ {n:'Mouse, touch & keyboard',g:'Viewer',i:'mouse',s:'input',sub:'How the pointer, taps and keys behave inside the stream.'},
+ {n:'Picture & performance',g:'Stream',i:'sliders',s:'picture',sub:'Balance picture quality against the bandwidth viewers need.'},
+ {n:'Microphone',g:'Audio',i:'mic',s:'mic',sub:'Let viewers send their voice into your application.'},
+ {n:'Voice chat',g:'Audio',i:'chat',s:'voice',sub:'Let viewers in the same session talk to each other.'},
+ {n:'Alerts & emails',g:'Admin',i:'mail',s:'alerts',sub:'Get emailed when viewers are turned away or the app crashes.'},
+ {n:'Developer',g:'Admin',i:'term',s:'dev',sub:'Launch arguments, console commands and logging. Most projects can skip these.'}];
+const VOLD={'session & access':'Link & security','branding':'Start & loading','viewer controls':'On-screen controls','picture quality':'Picture & performance','voice & microphone':'Microphone','notifications':'Alerts & emails','developer':'Developer','audio':'Microphone','video':'Picture & performance','ui':'On-screen controls','common':'Link & security','mouse':'Mouse, touch & keyboard','voip':'Voice chat'};
+function vSecName(s){if(!s)return VCAT[0].n;const q=String(s).trim().toLowerCase();const a=VCAT.find(x=>x.n.toLowerCase()===q||x.s===q||x.n.toLowerCase().replace(/ & /g,' and ')===q);return a?a.n:(VOLD[q]||VCAT[0].n)}
+const CB=[['mic','Microphone'],['speaker','Speaker'],['camera','Camera'],['screen','Share screen'],['chat','Chat'],['people','People list'],['captions','Captions'],['record','Record'],['live','Go live'],['hide','Show/hide videos']];
+const IMGF={img_icon:'tab-icon.png',img_logo:'logo.png',img_play:'play-button.png',img_loadgif:'loading.gif',img_loadbg:'loading-bg.png',img_queuebg:'waiting-room-bg.png'};
+const LANGS=['Viewer’s browser','English','Spanish','French','German','Portuguese','Japanese'];
+const ARGS=['-AudioMixer','-dx12','-ForceRes','-Windowed','-NoSplash'];
+/*SET-START*/
+const SET=[
+ /* 0 Link & security */
+ {k:'password',c:0,g:'Password',l:'Require a password',o:'Ask viewers for a password',h:'Viewers must enter it before the stream starts.',t:'tog',d:false},
+ {k:'passwordValue',c:0,g:'Password',l:'Password',o:'Password field',h:'Share it with viewers outside Eagle 3D.',t:'pass',d:'',p:'password',ph:'Set a password'},
+ {k:'anon',c:0,g:'Link privacy',l:'Hide details in the link',o:'Anonymous URL (hide all details from the link)',h:'The link shows a random ID instead of your project name.',t:'tog',d:false},
+ {k:'linkFmt',c:0,g:'Link privacy',l:'Link format',o:'Link type (Version 6 / Version 7 testing)',h:'Standard works everywhere. New v7 is still in testing.',t:'seg',opts:['Standard v6','New v7'],ol:{'New v7':'New v7 · Beta'},d:'Standard v6',adv:1,beta:1,p:'anon'},
+ {k:'region',c:0,g:'Region',l:'Streaming region',o:'Select region',h:'Choose where machines run. Closer to your viewers means less delay.',t:'sel',opts:['Global (auto)','United States','Europe','Asia Pacific','South America'],d:'Global (auto)'},
+ /* 1 Session time */
+ {k:'maxLen',c:1,g:'Length',l:'Max session length',o:'Longest a session can last',h:'Sessions end automatically after this many minutes.',t:'chips',opts:[15,30,60,120],u:'min',d:15},
+ {k:'warn',c:1,g:'Length',l:'Warn before session ends',o:'Warn the viewer before the session ends',h:'Minutes of notice before a session ends. 0 means no warning.',t:'num',u:'min',min:0,d:1},
+ {k:'idle',c:1,g:'Idle sessions',l:'End idle sessions',o:'End session when the viewer is idle',h:'Free the machine when nobody is using the stream.',t:'tog',d:true},
+ {k:'idleMin',c:1,g:'Idle sessions',l:'Idle time before warning',o:'Minutes until log out countdown starts',h:'Minutes without input before the countdown begins.',t:'num',u:'min',min:1,d:5,p:'idle'},
+ {k:'idleCount',c:1,g:'Idle sessions',l:'Warning countdown',o:'Log out countdown timer length',h:'Minutes the viewer has to respond before the session ends.',t:'num',u:'min',min:1,d:1,p:'idle'},
+ {k:'reconnect',c:1,g:'Connection',l:'Reconnect grace period',o:'Keep the app running when a viewer loses connection',h:'Keeps the app running after a drop. 0 = off, max 300. Omniverse apps only.',t:'num',u:'sec',min:0,max:300,d:30,adv:1},
+ /* 2 Start & loading */
+ {k:'autoplay',c:2,g:'Startup',l:'Start automatically',o:'Autoplay (start without a click)',h:'Skip the play button and start the stream as soon as it is ready.',t:'tog',d:true},
+ {k:'loadStyle',c:2,g:'Loading screen',l:'Loading screen style',o:'Customization type (Image / Video)',h:'Show your images or play video clips while the app loads.',t:'seg',opts:['Images','Video'],d:'Images'},
+ {k:'clips',c:2,g:'Loading screen',l:'Loading video clips',o:'Loading video clips (Video type)',h:'Clips play in order while the app loads.',t:'clips',d:'',p:'loadStyle',pe:c=>c.loadStyle==='Video',hide:c=>c.loadStyle!=='Video'},
+ {k:'img_icon',c:2,g:'Images',l:'Browser tab icon',o:'Title bar icon (48×48 PNG)',h:'48 × 48 PNG shown on the browser tab.',t:'img',d:'Default'},
+ {k:'img_logo',c:2,g:'Images',l:'Logo',o:'Logo (transparent PNG)',h:'Transparent PNG shown above the loading and start screens.',t:'img',d:'Default'},
+ {k:'img_play',c:2,g:'Images',l:'Play button',o:'Play button (400×400)',h:'400 × 400 image viewers click to start.',t:'img',d:'Default'},
+ {k:'img_loadgif',c:2,g:'Images',l:'Loading animation',o:'Loading image (GIF ~130×130)',h:'Animated GIF, about 130 × 130, shown while the app loads.',t:'img',d:'Default'},
+ {k:'img_loadbg',c:2,g:'Images',l:'Loading background',o:'Loading background (1920×1080)',h:'1920 × 1080 image behind the loading screen.',t:'img',d:'Default'},
+ {k:'img_queuebg',c:2,g:'Images',l:'Waiting room background',o:'Queue background (1920×1080)',h:'1920 × 1080 image shown while viewers wait in line.',t:'img',d:'Default'},
+ /* 3 On-screen controls */
+ {k:'showSettings',c:3,g:'Buttons',l:'Settings button',o:'Show the settings button over the stream',h:'A button over the stream that opens the viewer’s settings menu.',t:'tog',d:true},
+ {k:'moveSettings',c:3,g:'Buttons',l:'Movable button',o:'Let viewers move the settings button',h:'Viewers can drag the settings button to another corner.',t:'tog',d:false,p:'showSettings'},
+ {k:'fullscreen',c:3,g:'Buttons',l:'Fullscreen button',o:'Fullscreen button',h:'Adds a button to make the stream fullscreen.',t:'tog',d:true},
+ {k:'iosFs',c:3,g:'Buttons',l:'iPhone video-only fullscreen',o:'Show it where only video fullscreen is possible (iPhone)',h:'On iPhone only the video goes fullscreen, so touch input is off.',t:'tog',d:false,p:'fullscreen'},
+ {k:'screenshot',c:3,g:'Buttons',l:'Screenshot button',o:'Screenshot',h:'Viewers can save an image of the stream.',t:'tog',d:true},
+ {k:'popups',c:3,g:'Messages',l:'Status messages',o:'Show pop-up messages to viewers',h:'Show short notices on top of the stream, like “Reconnecting”.',t:'tog',d:true},
+ {k:'captions',c:3,g:'Messages',l:'Live captions',o:'App captions',h:'Show captions for speech inside your app.',t:'tog',d:false},
+ {k:'capLang',c:3,g:'Messages',l:'Caption language',o:'Captions language',h:'Default is the viewer’s browser language.',t:'sel',opts:LANGS,d:'Viewer’s browser',p:'captions'},
+ {k:'smoother',c:3,g:'Connection',l:'Lower-quality suggestion',o:'Offer a smoother picture when the connection struggles',h:'Suggest lower quality when a viewer’s connection struggles.',t:'tog',d:true},
+ /* 4 Mouse, touch & keyboard */
+ {k:'cursor',c:4,g:'Mouse',l:'Show browser cursor',o:'Show the viewer’s browser cursor',h:'Turn off if your app draws its own cursor.',t:'tog',d:true},
+ {k:'mouseMode',c:4,g:'Mouse',l:'Mouse mode',o:'Mouse control scheme (Hovering / Locked)',h:'Free lets the pointer leave the stream. Locked keeps it inside, for 3D views.',t:'seg',opts:['Free pointer','Locked pointer'],d:'Free pointer'},
+ {k:'taps',c:4,g:'Touch',l:'Taps act as mouse clicks',o:'Phones & tablets: treat taps as mouse clicks',h:'For apps that only understand a mouse: a tap becomes a click, a drag a mouse move.',t:'tog',d:false},
+ {k:'kbHint',c:4,g:'Keyboard',l:'Keyboard focus hint',o:'Keyboard focus notice (iframe)',h:'For embedded streams: tell viewers to click the stream before typing.',t:'tog',d:true,adv:1},
+ /* 5 Picture & performance */
+ {k:'quality',c:5,g:'Quality',l:'Starting quality',o:'Starting video quality',h:'Where the stream begins. It adapts if the connection can’t keep up.',t:'seg',opts:['Low','Medium','High','Ultra'],d:'High'},
+ {k:'resMode',c:5,g:'Quality',l:'Resolution',o:'Browser resolution (Dynamic / Custom)',h:'Match the viewer’s window, or render at one fixed size.',t:'seg',opts:['Match viewer’s window','Fixed size'],d:'Match viewer’s window'},
+ {k:'resW',c:5,g:'Quality',l:'Fixed size',o:'Browser resolution: Custom W×H',h:'Width and height in pixels.',t:'res',d:1920,x:{resH:1080},pe:c=>c.resMode==='Fixed size',p:'resMode',hint:'Choose “Fixed size” to use this.'},
+ {k:'codec',c:5,g:'Encoding',l:'Video codec',o:'Codec (moved here from Developer)',h:'H264 is recommended. AV1 needs an RTX 40/50 GPU and falls back to H264.',t:'seg',opts:['H264','AV1','VP8','VP9'],ol:{'H264':'H264 · Recommended'},d:'H264',adv:1},
+ {k:'bitrate',c:5,g:'Encoding',l:'Max bitrate',o:'WebRTC max bitrate',h:'Upper limit for the video stream. Lower it for slow networks.',t:'num',u:'Mbps',min:1,d:40,adv:1},
+ {k:'fps',c:5,g:'Encoding',l:'Max frame rate',o:'Max frame rate',h:'Frames per second cap. Use 90 for VR. 0 means no limit.',t:'num',u:'fps',min:0,d:60,adv:1},
+ /* 6 Microphone */
+ {k:'mic',c:6,g:'Microphone',l:'Viewer microphone',o:'Use browser side microphone',h:'Let viewers send audio from their browser into your app.',t:'tog',d:false},
+ {k:'echo',c:6,g:'Microphone',l:'Echo cancellation',o:'Echo cancellation',h:'Stops speaker sound from feeding back into the mic.',t:'tog',d:true,p:'mic'},
+ {k:'noise',c:6,g:'Microphone',l:'Noise suppression',o:'Noise suppression',h:'Reduces steady background noise.',t:'tog',d:true,p:'mic'},
+ {k:'agc',c:6,g:'Microphone',l:'Auto volume',o:'Automatic gain control',h:'Evens out loud and quiet voices.',t:'tog',d:true,p:'mic'},
+ {k:'micBitrate',c:6,g:'Audio quality',l:'Mic bitrate',o:'Max bitrate (6000–510000 bps)',h:'Audio quality limit, from 6000 to 510000 bps.',t:'num',u:'bps',min:6000,max:510000,d:510000,adv:1,p:'mic'},
+ {k:'sampleRate',c:6,g:'Audio quality',l:'Sample rate',o:'Sample rate (8000–48000 Hz)',h:'Samples per second, from 8000 to 48000 Hz.',t:'num',u:'Hz',min:8000,max:48000,d:48000,adv:1,p:'mic'},
+ {k:'micStats',c:6,g:'Audio quality',l:'Show mic stats',o:'Show microphone info in the info panel',h:'Add microphone details to the viewer’s info panel.',t:'tog',d:false,adv:1,p:'mic'},
+ /* 7 Voice chat */
+ {k:'voip',c:7,g:'Voice chat',l:'Voice chat',o:'Enable VoIP',h:'Viewers in the same session can talk to each other.',t:'tog',d:false},
+ {k:'voipRoom',c:7,g:'Voice chat',l:'Room name',o:'VoIP room (name)',h:'Sessions that share a name share a voice room.',t:'text',d:'',ph:'e.g. showroom-team',p:'voip'},
+ {k:'voipSize',c:7,g:'Voice chat',l:'Room size',o:'People per voice room',h:'Most people in one room. Need more? <a role="button" tabindex="0" data-act="toast" data-a="Opening support…">Contact support</a>.',t:'num',u:'people',min:2,d:5,p:'voip'},
+ {k:'voipAuto',c:7,g:'Voice chat',l:'Join automatically',o:'Join the voice chat at startup',h:'Viewers join the call as soon as the stream starts.',t:'tog',d:false,p:'voip'},
+ {k:'voipBtns',c:7,g:'Toolbar',l:'Toolbar buttons',o:'Buttons viewers see',h:'Pick the buttons viewers see. The call button is always shown.',t:'cbs',d:'mic,speaker,camera,screen,chat,people,captions',p:'voip'},
+ /* 8 Alerts & emails */
+ {k:'turnedAway',c:8,g:'Capacity',l:'Viewer limit reached',o:'Email me when viewers are turned away (viewer limit full)',h:'Email me when someone is turned away. Sent at most once an hour.',t:'tog',d:true},
+ {k:'noStart',c:8,g:'Capacity',l:'No machine available',o:'Email me when a machine could not start',h:'Email me when a machine can’t start a session. Sent at most once an hour.',t:'tog',d:true},
+ {k:'crashEmail',c:8,g:'Crashes',l:'Crash report email',o:'Email the crash log and crash dump to',h:'Where to send crash logs and dumps. Sent at most once an hour.',t:'email',d:'',ph:'name@company.com'},
+ {k:'dumpUnreal',c:8,g:'Crashes',l:'Attach Unreal minidump',o:'Unreal crash dump (minidump)',h:'Include the Unreal minidump file with each report.',t:'tog',d:true,pe:c=>String(c.crashEmail).trim().length>0,p:'crashEmail',hint:'Enter an email address to use this.'},
+ {k:'dumpNv',c:8,g:'Crashes',l:'Attach NVIDIA GPU dump',o:'NVIDIA GPU crash dump',h:'Include the NVIDIA GPU crash dump with each report.',t:'tog',d:false,pe:c=>String(c.crashEmail).trim().length>0,p:'crashEmail',hint:'Enter an email address to use this.'},
+ /* 9 Developer */
+ {k:'launchArgs',c:9,g:'Launch',l:'Launch arguments',o:'Launch options (+ “Add a useful parameter”)',h:'Passed to your app when it starts. Separate arguments with spaces.',t:'mono',d:'-RenderOffScreen -ResX=1920 -ResY=1080'},
+ {k:'appendParams',c:9,g:'Launch',l:'Allow URL arguments',o:'Append parameters to URL',h:'Lets the link’s query string add launch arguments.',t:'tog',d:false,adv:1},
+ {k:'skipPak',c:9,g:'Launch',l:'Skip patch pak files',o:'Start without patch pak files',h:'Start the app without loading its patch .pak files.',t:'tog',d:false,adv:1},
+ {k:'consoleCmds',c:9,g:'Launch',l:'Startup console commands',o:'Unreal console commands to run at start',h:'One Unreal command per line, run after the app loads.',t:'area',d:'stat fps\nr.ScreenPercentage 100',adv:1},
+ {k:'logConsole',c:9,g:'Diagnostics',l:'Log to browser console',o:'Show the Unreal log in the browser console',h:'Copy the Unreal log into the viewer’s browser console.',t:'tog',d:false,adv:1},
+ {k:'dlCrash',c:9,g:'Diagnostics',l:'Download crash log',o:'Download the crash log to the viewer’s device',h:'Viewers get a crash log file if the app crashes.',t:'tog',d:false,adv:1}
+];
+/*SET-END*/
+const SETBY={},DEFS={},K2S={};
+SET.forEach(r=>{SETBY[r.k]=r;DEFS[r.k]=r.d;if(r.x)Object.assign(DEFS,r.x);[r.k,...Object.keys(r.x||{})].forEach(k=>K2S[k]=r.k)});
+Object.assign(DEF,DEFS);
+S.vsec=vSecName(S._sec||S.vsec);
+const rkeys=r=>[r.k,...Object.keys(r.x||{})];
+const vEn=(r,c)=>r.pe?r.pe(c):(r.p?!!c[r.p]:true);
+const vMod=(r,c)=>rkeys(r).some(k=>c[k]!==DEFS[k]);
+const vShow=(r,c)=>!(r.hide&&r.hide(c))&&(!r.adv||S.vadv);
+const vNum=(n)=>Number(n).toLocaleString('en-US');
+function vDef(r){const d=r.d;switch(r.t){
+ case 'tog':return d?'On':'Off';
+ case 'chips':case 'num':return vNum(d)+' '+r.u;
+ case 'seg':case 'sel':return (r.ol&&r.ol[d])?r.ol[d].replace(/ · .*/,''):d;
+ case 'img':return '';
+ case 'res':return vNum(d)+' × '+vNum(r.x.resH);
+ case 'cbs':return d.split(',').length+' of '+CB.length;
+ case 'pass':case 'text':case 'email':return 'Empty';
+ default:return ''}}
+function vCtl(r,c,dis){
+ const v=c[r.k],D=dis?' disabled':'',L=esc(r.l);
+ switch(r.t){
+ case 'tog':return `<button class="sw" role="switch" aria-checked="${!!v}" aria-label="${L}" data-act="set" data-k="${r.k}" data-v="${!v}"${D}></button>`;
+ case 'seg':return `<div class="seg" role="radiogroup" aria-label="${L}">${r.opts.map(o=>`<button role="radio" aria-checked="${v===o}" data-act="set" data-k="${r.k}" data-v="${esc(o)}"${D}>${esc((r.ol&&r.ol[o])||o)}</button>`).join('')}</div>`;
+ case 'chips':return `<div class="chips">${r.opts.map(o=>`<button class="chip ${v===o?'on':''}" data-act="set" data-k="${r.k}" data-v="${o}" data-n="1"${D}>${o}</button>`).join('')}</div><input class="inp sm" type="number" min="1" data-k="${r.k}" value="${v}" aria-label="${L} in ${r.u}"${D}><span class="muted">${r.u}</span>`;
+ case 'num':return `<input class="inp sm" type="number" min="${r.min??0}" ${r.max?`max="${r.max}"`:''} data-k="${r.k}" value="${v}" aria-label="${L} in ${r.u}"${D}><span class="muted u">${r.u}</span>`;
+ case 'pass':return `<input class="inp w" type="password" autocomplete="new-password" data-k="${r.k}" value="${esc(v)}" placeholder="${esc(r.ph||'')}" aria-label="${L}"${D}>`;
+ case 'text':case 'email':return `<input class="inp w" type="${r.t==='email'?'email':'text'}" data-k="${r.k}" value="${esc(v)}" placeholder="${esc(r.ph||'')}" aria-label="${L}"${D}>`;
+ case 'sel':return `<select class="inp w" data-k="${r.k}" aria-label="${L}"${D}>${r.opts.map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
+ case 'mono':return `<input class="inp wm" data-k="${r.k}" value="${esc(v)}" spellcheck="false" aria-label="${L}"${D}><button class="btn sm" data-act="vargs"${D}>${ic('plus')}Add common argument</button>`;
+ case 'area':return `<textarea class="inp wm" rows="3" data-k="${r.k}" spellcheck="false" aria-label="${L}"${D}>${esc(v)}</textarea>`;
+ case 'res':return `<input class="inp sm" type="number" min="1" data-k="resW" value="${c.resW}" aria-label="Width in pixels"${D}><span class="muted">×</span><input class="inp sm" type="number" min="1" data-k="resH" value="${c.resH}" aria-label="Height in pixels"${D}><span class="muted">px</span>`;
+ case 'img':return `<span class="pill plain ${v==='Default'?'':'blue'}">${v==='Default'?'Default':esc(v)}</span><button class="btn sm" data-act="vimg" data-a="${r.k}"${D}>${ic('upload')}${v==='Default'?'Upload':'Replace'}</button>`;
+ case 'clips':{const a=v?v.split(','):[];return `<div class="chips">${a.map((x,i)=>`<button class="chip on" data-act="vclip" data-a="${i}" aria-label="Remove ${esc(x)}"${D}>${esc(x)} ${ic('x')}</button>`).join('')}</div><button class="btn sm" data-act="vclip" data-a="add"${D}>${ic('plus')}Add clip</button>`}
+ case 'cbs':{const on=v.split(',');return `<div class="cbs">${CB.map(([id,lab])=>`<button class="cbx" role="checkbox" aria-checked="${on.includes(id)}" data-act="vcb" data-a="${id}"${D}><span class="bx">${ic('check')}</span>${lab}</button>`).join('')}</div>`}
+ }return ''}
+function vRow(r,c,flat){
+ const en=vEn(r,c),mod=vMod(r,c),nest=!flat&&(r.p||r.pe),col=/mono|area|cbs/.test(r.t);
+ const par=r.p&&SETBY[r.p],hint=r.hint||(par?`Turn on “${par.l}” to use ${r.t==='tog'?'this':'these'}.`:'');
+ const df=vDef(r);
+ return `<div class="vs srow ${r.t==='tog'?'tg':''} ${col?'col':''} ${nest?'nest':''} ${en?'':'dis'} ${mod?'mod':''}" data-id="${r.k}"><div class="lh"><div class="lb"><span>${esc(r.l)}</span>${r.adv?'<span class="tg2">Advanced</span>':''}${r.beta?'<span class="tg2 beta">Beta</span>':''}${df?`<span class="dfl">Default: ${esc(df)}</span>`:''}<i class="md" role="img" aria-label="Modified" data-tip="Changed from default"></i><button class="rs" data-act="vreset" data-a="${r.k}">Reset</button></div><div class="hp">${r.h}</div><div class="need">${esc(hint)}</div>${S.oldnames?`<div class="old">was: ${esc(r.o)}</div>`:''}</div><div class="ct">${vCtl(r,c,!en)}</div></div>`;
 }
-const SLOTS=[['Tab icon','48 × 48'],['Queue background','1920 × 1080'],['Loading background','1920 × 1080'],['Logo','Any size, PNG or SVG'],['Play button','400 × 400'],['Loading GIF','Animated, up to 5 MB']];
-function brandHtml(p){
- const sl=SLOTS.map((s,i)=>`<div class="slot"><div class="pv">${ic('image')}</div><div class="si"><div class="lb">${s[0]}</div><div class="hp">${s[1]}</div></div><span class="pill plain">${i===3?'logo.png':'Default'}</span><div class="sb"><button class="btn sm" data-act="toast" data-a="${s[0]} replaced">Replace</button><button class="btn sm ghost" data-act="toast" data-a="${s[0]} reset to default">Reset</button></div></div>`).join('');
- const m=S.brandPrev;
- return `<div class="grp"><h4>Preview</h4><div class="card pad" style="padding:16px"><div style="display:flex;margin-bottom:12px"><div class="seg" role="radiogroup" aria-label="Preview screen">${['Queue','Loading','Ready'].map(x=>`<button role="radio" aria-checked="${m===x}" data-act="bprev" data-a="${x}">${x}</button>`).join('')}</div></div>
- <div class="mock" style="max-width:520px"><svg class="bgp" viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${thumb(p.name).replace(/<svg[^>]*>|<\/svg>/g,'')}</svg><div class="ctr"><div class="lg">Logo</div>${m==='Ready'?`<div class="pl">${ic('play')}</div><div class="cap">Click to start</div>`:m==='Loading'?`<div class="ld"><i></i></div><div class="cap">Loading…</div>`:`<div class="cap" style="font-size:12px;color:var(--text)">You're 2nd in line</div><div class="ld"><i style="width:30%"></i></div><div class="cap">About 1 minute</div>`}</div></div></div></div>
- <div class="grp"><h4>Images</h4><div class="rows">${sl}</div></div>`;
+function vNavHtml(p){
+ const c=cfgOf(p).draft;let g='';
+ return VCAT.map((x,i)=>{const n=SET.filter(r=>r.c===i&&vMod(r,c)).length;let h='';if(x.g!==g){g=x.g;h=`<div class="vg">${g}</div>`}
+  return h+`<a role="button" tabindex="0" data-act="vsec" data-a="${esc(x.n)}" class="${!S.vq&&S.vsec===x.n?'on':''}" ${!S.vq&&S.vsec===x.n?'aria-current="page"':''}>${ic(x.i)}<span class="nm">${esc(x.n)}</span><span class="cnt" ${n?`aria-label="${n} modified"`:''}>${n||''}</span></a>`}).join('');
+}
+function vPrev(p,c){
+ const m=S.vstage,vid=c.loadStyle==='Video',n=c.clips?c.clips.split(',').length:0;
+ let mid;
+ if(m==='Waiting room')mid=`<div class="cap" style="font-size:12px;color:var(--text)">You’re 2nd in line</div><div class="ld"><i style="width:30%"></i></div><div class="cap">About 1 minute</div>`;
+ else if(m==='Loading')mid=vid?`<div class="pl">${ic('play')}</div><div class="cap">${n?n+' video clip'+(n>1?'s':''):'No clips added'}</div>`:`<div class="ld"><i></i></div><div class="cap">Loading…</div>`;
+ else mid=c.autoplay?`<div class="ld"><i style="width:90%"></i></div><div class="cap">Starting automatically…</div>`:`<div class="pl">${ic('play')}</div><div class="cap">Click to start</div>`;
+ return `<aside class="vprev"><h4>Preview</h4><div class="seg" role="radiogroup" aria-label="Preview screen">${['Waiting room','Loading','Play'].map(x=>`<button role="radio" aria-checked="${m===x}" data-act="vstage" data-a="${x}">${x}</button>`).join('')}</div>
+ <div class="mock"><svg class="bgp" viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${thumb(p.name).replace(/<svg[^>]*>|<\/svg>/g,'')}</svg><div class="pvtab"><i class="${c.img_icon==='Default'?'':'on'}"></i><span>${esc(p.name)}</span></div><div class="ctr"><div class="lg">${c.img_logo==='Default'?'Logo':'Your logo'}</div>${mid}</div></div><p class="fh">Updates as you change the settings.</p></aside>`;
+}
+function vGroups(rows,c,flat){
+ const gs=[];rows.forEach(r=>{let g=gs.find(x=>x[0]===r.g);if(!g)gs.push(g=[r.g,[]]);g[1].push(r)});
+ return gs.map(([gn,rs])=>{const vis=rs.filter(r=>vShow(r,c));return vis.length?`<div class="grp"><h4>${esc(gn)}</h4><div class="rows">${vis.map(r=>vRow(r,c,flat)).join('')}</div></div>`:''}).join('');
 }
 function vpanelHtml(p){
- const c=cfgOf(p).draft,R=ROWS(c),q=S.vq.trim().toLowerCase();
+ const c=cfgOf(p).draft,q=S.vq.trim().toLowerCase();
  if(q){
-  let out='',n=0;
-  for(const [sec] of VSEC){const g=R[sec];if(g.brand){if('branding image logo icon background play button gif'.includes(q)||sec.toLowerCase().includes(q)){out+=`<div class="grp"><h4>${sec}</h4>${''}<p class="muted">Open the Branding section to edit images.</p></div>`;n++}continue}
-   for(const [gn,rows] of g.groups){const m=rows.filter(r=>r.show!==false&&(r.l+' '+r.h).toLowerCase().includes(q));if(m.length){n+=m.length;out+=`<div class="grp"><h4>${sec} · ${gn}</h4><div class="rows">${m.map(r=>rowHtml(r,c)).join('')}</div></div>`}}}
-  return `<h2>Search results</h2><p class="shd">${n} setting${n===1?'':'s'} match “${esc(S.vq)}”.</p>${out||emptyBox('search','No settings found','Try another word, like “fullscreen” or “idle”.','')}`;
+  const ws=q.split(/\s+/);let out='',n=0,hid=0;
+  VCAT.forEach((cat,i)=>{
+   const m=SET.filter(r=>r.c===i).filter(r=>{const hay=[r.l,r.h.replace(/<[^>]*>/g,''),r.o,r.g,cat.n,(r.opts||[]).join(' ')].join(' ').toLowerCase();return ws.every(w=>hay.includes(w))});
+   const vis=m.filter(r=>vShow(r,c));hid+=m.length-vis.length;
+   if(vis.length){n+=vis.length;out+=`<div class="grp"><h4 class="rh"><span>${esc(cat.n)}</span><a role="button" tabindex="0" data-act="vsec" data-a="${esc(cat.n)}">Open category</a></h4><div class="rows">${vis.map(r=>vRow(r,c,1)).join('')}</div></div>`}});
+  return `<h2>Search results</h2><p class="shd">${n} setting${n===1?'':'s'} match “${esc(S.vq)}”${hid?`. ${hid} more ${hid===1?'is':'are'} advanced. <a role="button" tabindex="0" data-act="vadv">Show advanced</a>`:''}.</p>${out||emptyBox('search','No settings found','Try another word, like “codec”, “password” or “idle”.','')}`;
  }
- const g=R[S.vsec];
- return `<h2>${S.vsec}</h2><p class="shd">${g.sub}</p>`+(g.brand?brandHtml(p):g.groups.map(([gn,rows])=>`<div class="grp"><h4>${gn}</h4><div class="rows">${rows.map(r=>rowHtml(r,c)).join('')}</div></div>`).join(''));
+ const cat=VCAT.find(x=>x.n===S.vsec)||VCAT[0],ci=VCAT.indexOf(cat);
+ const rows=SET.filter(r=>r.c===ci),hid=rows.filter(r=>!vShow(r,c)&&!(r.hide&&r.hide(c))).length;
+ const body=vGroups(rows,c,0);
+ const note=hid?`<p class="fh vnote">${hid} advanced setting${hid>1?'s are':' is'} hidden. <a role="button" tabindex="0" data-act="vadv">Show advanced</a></p>`:'';
+ const head=`<div class="eyb">${cat.g}</div><h2>${esc(cat.n)}</h2><p class="shd">${cat.sub}</p>`;
+ return head+(ci===2?`<div class="vcols"><div class="vmain">${body}${note}</div>${vPrev(p,c)}</div>`:body+note);
 }
-function paintV(p){const el=$('#vpanel');if(!el)return;const t=$('#content').scrollTop;el.innerHTML=vpanelHtml(p);$('#content').scrollTop=t;$$('.vsub a').forEach(a=>a.classList.toggle('on',!S.vq&&a.dataset.a===S.vsec))}
-function dirtyKeys(p){const c=cfgOf(p);return Object.keys(DEF).filter(k=>c.draft[k]!==c.saved[k])}
+function paintV(p){
+ const el=$('#vpanel');if(!el)return;const t=$('#content').scrollTop;
+ const ae=document.activeElement;let sel='';
+ if(ae&&ae.dataset&&ae.dataset.act&&ae.closest('.vx'))sel=`.vx [data-act="${ae.dataset.act}"]`+(ae.dataset.k?`[data-k="${ae.dataset.k}"]`:'')+(ae.dataset.v!==undefined?`[data-v="${CSS.escape(ae.dataset.v)}"]`:'')+(ae.dataset.a?`[data-a="${CSS.escape(ae.dataset.a)}"]`:'');
+ el.innerHTML=vpanelHtml(p);const nv=$('#vnav');if(nv)nv.innerHTML=vNavHtml(p);
+ const sw=$('#vadv');if(sw)sw.setAttribute('aria-checked',String(!!S.vadv));
+ $('#content').scrollTop=t;
+ if(sel){const n=document.querySelector(sel);if(n)n.focus()}
+ vxNavScroll();fades();
+}
+function vxRefresh(p){
+ const c=cfgOf(p).draft;
+ $$('.vs[data-id]').forEach(e=>{const r=SETBY[e.dataset.id];if(!r)return;const en=vEn(r,c);
+  e.classList.toggle('mod',vMod(r,c));e.classList.toggle('dis',!en);
+  $$('button,input,select,textarea',e).forEach(x=>{if(!x.classList.contains('rs'))x.disabled=!en});
+  $$('.chip[data-k]',e).forEach(b=>b.classList.toggle('on',c[b.dataset.k]===+b.dataset.v))});
+ const nv=$('#vnav');if(nv)nv.innerHTML=vNavHtml(p);
+}
+function dirtyKeys(p){const c=cfgOf(p),s=new Set();Object.keys(DEF).forEach(k=>{if(c.draft[k]!==c.saved[k])s.add(K2S[k]||k)});return [...s]}
+
 function updateDirty(){
  const r=parse(),el=$('#dirty');if(!el)return;
  if(r.page!=='projects'||!r.a||r.b!=='viewer'){el.innerHTML='';document.body.classList.remove('hasdirty');return}
@@ -1214,7 +1385,7 @@ PAGES.projects=r=>{
   body=`<div class="bh"><div><h3 class="sh" style="margin:0">Version history</h3><p class="muted">The live version is what viewers see when they open the link.</p></div><button class="btn pri" data-act="upver" data-a="${esc(p.name)}">${ic('upload')}Upload new version</button></div>
   <div class="tw"><table class="t"><thead><tr><th>Version</th><th>Note</th><th>Uploaded</th><th class="r">Size</th><th>Status</th><th class="r">Actions</th></tr></thead><tbody>${p.vers.map(v=>`<tr><td class="nm">v${v.v}</td><td class="tr ${v.note?'':'faint'}">${v.note?esc(v.note):'No note'}</td><td>${v.up}</td><td class="num">${v.size}</td><td>${v.v===p.ver?'<span class="pill live">Live</span>':'<span class="pill plain">Archived</span>'}</td><td><div class="rowacts">${v.v===p.ver?'':`<button class="btn sm" data-act="makelive" data-a="${v.v}">Make live</button>`}<button class="btn sm ghost" data-act="toast" data-a="Download started: ${esc(p.build)}-v${v.v}.zip">${ic('dl')}Download</button><button class="btn sm ghost" ${v.v===p.ver?'disabled title="The live version can’t be deleted"':''} data-act="delver" data-a="${v.v}" aria-label="Delete v${v.v}">${ic('trash')}Delete</button></div></td></tr>`).join('')}</tbody></table></div>`;
  }else if(tab==='viewer'){
-  body=`<div class="vx"><div class="vsub"><div class="field">${ic('search')}<input class="inp" id="vq" placeholder="Search settings" aria-label="Search settings" value="${esc(S.vq)}"><kbd>/</kbd></div><div class="vlinks">${VSEC.map(s=>`<a role="button" tabindex="0" data-act="vsec" data-a="${s[0]}" class="${!S.vq&&S.vsec===s[0]?'on':''}">${ic(s[1])}${s[0]}</a>`).join('')}</div></div><div class="vpanel" id="vpanel">${vpanelHtml(p)}</div></div>`;
+  body=`<div class="vbar"><div class="field">${ic('search')}<input class="inp" id="vq" placeholder="Search all settings" aria-label="Search all settings" value="${esc(S.vq)}" autocomplete="off"><kbd>/</kbd></div><span class="sp"></span><label class="vadv">${toggle(S.vadv,'id="vadv" data-act="vadv"','Show advanced')}<span>Show advanced</span></label><button class="btn" data-act="vcopy">${ic('copy')}Copy settings from…</button></div><div class="vx"><div class="vsub"><nav class="vlinks" id="vnav" aria-label="Viewer experience categories">${vNavHtml(p)}</nav></div><div class="vpanel" id="vpanel">${vpanelHtml(p)}</div></div>`;
  }else if(tab==='sharing'){
   const doms=S.doms[p.name]||(S.doms[p.name]=['example.com','shop.example.com']);
   const emb=`<iframe src="${url}" width="100%" height="640" allow="fullscreen; microphone" title="${esc(p.name)}"></iframe>`;
@@ -1397,6 +1568,16 @@ const A={
  upfile(){const e=$('#upn');if(e)e.textContent='build-update.zip · 52 MB selected'},
  upgo(el){const p=prj(el.dataset.a),n=Math.max(...p.vers.map(v=>v.v))+1;p.vers.unshift({v:n,note:($('#upnote')||{}).value||'',up:'Dec 10, 2026',size:'52 MB'});p.upd='2026-12-10';closeModal();S._keep=1;render();toast('Version v'+n+' uploaded')},
  vsec(el){S.vsec=el.dataset.a;S.vq='';const i=$('#vq');if(i)i.value='';paintV(prj(parse().a))},
+ vadv(){S.vadv=!S.vadv;paintV(prj(parse().a))},
+ vstage(el){S.vstage=el.dataset.a;paintV(prj(parse().a))},
+ vreset(el){const p=prj(parse().a),c=cfgOf(p),r=SETBY[el.dataset.a];rkeys(r).forEach(k=>c.draft[k]=DEFS[k]);paintV(p);updateDirty()},
+ vimg(el){const p=prj(parse().a),c=cfgOf(p);c.draft[el.dataset.a]=IMGF[el.dataset.a];paintV(p);updateDirty()},
+ vclip(el){const p=prj(parse().a),c=cfgOf(p),a=c.draft.clips?c.draft.clips.split(','):[];if(el.dataset.a==='add')a.push('clip-'+(a.length+1)+'.mp4');else a.splice(+el.dataset.a,1);c.draft.clips=a.join(',');paintV(p);updateDirty()},
+ vcb(el){const p=prj(parse().a),c=cfgOf(p),a=c.draft.voipBtns.split(',').filter(Boolean),k=el.dataset.a,i=a.indexOf(k);if(i<0)a.push(k);else a.splice(i,1);c.draft.voipBtns=CB.map(x=>x[0]).filter(x=>a.includes(x)).join(',');paintV(p);updateDirty()},
+ vargs(el){pop(el,ARGS.map(a=>mi(a,'vadd',a)).join(''))},
+ vadd(el){const p=prj(parse().a),c=cfgOf(p),a=el.dataset.a;if(!c.draft.launchArgs.split(/s+/).includes(a))c.draft.launchArgs=(c.draft.launchArgs.trim()+' '+a).trim();closePop();paintV(p);updateDirty()},
+ vcopy(el){const o=db().projects.filter(x=>x.name!==parse().a);pop(el,(o.length?o.map(x=>mi(esc(x.name),'vcopyfrom',x.name,{icon:'copy'})).join(''):'<div class="muted" style="padding:8px 10px">No other projects</div>'),'right')},
+ vcopyfrom(el){closePop();toast('Copied viewer settings from '+el.dataset.a+' (prototype)')},
  set(el){const p=prj(parse().a),c=cfgOf(p);let v=el.dataset.v;if(v==='true')v=true;else if(v==='false')v=false;else if(el.dataset.n==='1')v=+v;c.draft[el.dataset.k]=v;paintV(p);updateDirty()},
  bprev(el){S.brandPrev=el.dataset.a;paintV(prj(parse().a))},
  discard(){const p=prj(parse().a),c=cfgOf(p);c.draft={...c.saved};paintV(p);updateDirty();toast('Changes discarded')},
@@ -1457,6 +1638,7 @@ document.addEventListener('change',e=>{
  else if(t.id==='npbuild'){NP.build=t.value;NP.ver=t.value?3:0;paintModal()}
  else if(t.dataset.actCh==='role'){const m=db().members[+t.dataset.i];m[2]=t.value;toast(m[0]+' is now '+t.value)}
  else if(t.dataset.act==='npver'){A.npver(t)}
+ else if(t.id==='pOld'){S.oldnames=t.checked;const p=parse().a&&prj(parse().a);if(p&&parse().b==='viewer')paintV(p)}
  else if(t.id==='pEmpty'){S.empty=t.checked;render()}
  else if(t.id==='pTeam'){S.account=t.checked?'team':'me';if(parse().a)location.hash='#/projects';render()}
 });
@@ -1464,7 +1646,7 @@ document.addEventListener('input',e=>{
  const t=e.target;
  if(t.id==='pq'){S.q=t.value;$('#plist').innerHTML=plistHtml();labelTables($('#plist'))}
  else if(t.id==='vq'){S.vq=t.value;paintV(prj(parse().a))}
- else if(t.dataset.k&&parse().a){const p=prj(parse().a),c=cfgOf(p);c.draft[t.dataset.k]=t.type==='number'?+t.value:t.value;updateDirty()}
+ else if(t.dataset.k&&parse().a){const p=prj(parse().a),c=cfgOf(p);c.draft[t.dataset.k]=t.type==='number'?+t.value:t.value;updateDirty();vxRefresh(p)}
  else if(t.id==='npname'){NP.name=t.value;const dup=db().projects.some(p=>p.name.toLowerCase()===t.value.trim().toLowerCase());$('#npurl').innerHTML='Link: <span class="mono">'+BASE+(slug(t.value)||'your-project')+'</span>';$('#nperr').textContent=dup?'A project with this name already exists.':'';$('#npcreate').disabled=!t.value.trim()||dup}
  else if(t.id==='npdesc'){NP.desc=t.value;$('#npcnt').textContent=t.value.length+'/300'}
  else if(t.id==='lq'){S.lq=t.value;paintLegacy(1)}
@@ -1478,6 +1660,7 @@ document.addEventListener('keydown',e=>{
  const tg=e.target,typing=/INPUT|TEXTAREA|SELECT/.test(tg.tagName);
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openCmd();return}
  if(e.key==='Escape'){if($('#cmdbox')){closeCmd();return}if($('#proto.open')){$('#proto').classList.remove('open');return}if(POP){closePop();return}if(MOD){closeModal();return}if(S.navOpen){A.navclose()}}
+ if(e.key==='Escape'&&tg.id==='vq'&&S.vq){S.vq='';tg.value='';paintV(prj(parse().a));return}
  if(e.key==='/'&&!typing&&!MOD){const i=$('#vq');if(i){e.preventDefault();i.focus()}}
  if(e.key==='Tab'&&MOD){const f=$$('#layer .modal button:not([disabled]),#layer .modal input:not([disabled]),#layer .modal select,#layer .modal textarea,#layer .modal [tabindex="0"]');if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
  if((e.key==='Enter'||e.key===' ')&&tg.matches('[role=button][data-act],.drop')&&!typing){e.preventDefault();tg.click()}
